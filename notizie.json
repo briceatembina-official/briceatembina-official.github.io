@@ -1,0 +1,17 @@
+{
+ "istruzioni": "Brice: qui aggiorni il sito senza toccare il resto. 'notizie' = frasi che scorrono nella barra delle notizie (in cima). 'dal' e 'al' (facoltativi) = da quando a quando si vedono, nel formato 2027-01-18. 'link' = dove porta il tocco. 'curiosita' = nuove curiosità del giorno da aggiungere a quelle già presenti.",
+ "notizie": [
+  {
+   "testo": {
+    "it": "🎄 Buon Natale da Brice e dal Gruppo di Preghiera!",
+    "en": "🎄 Merry Christmas from Brice and the Prayer Group!",
+    "fr": "🎄 Joyeux Noël de la part de Brice et du Groupe de prière !",
+    "es": "🎄 ¡Feliz Navidad de parte de Brice y del Grupo de Oración!"
+   },
+   "link": "#gruppo",
+   "dal": "2026-12-20",
+   "al": "2027-01-07"
+  }
+ ],
+ "curiosita": []
+}

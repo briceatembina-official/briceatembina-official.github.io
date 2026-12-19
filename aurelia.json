@@ -1,0 +1,17 @@
+{
+ "istruzioni": "Brice: per insegnare una cosa nuova ad Aurelia aggiungi un blocco in 'risposte'. 'k' = parole che la persona può scrivere; 'a' = la risposta (anche solo in italiano, oppure {it:...,en:...}). Le nuove risposte valgono subito, senza toccare il sito.",
+ "risposte": [
+  {
+   "k": [
+    "natale",
+    "christmas",
+    "noël",
+    "navidad"
+   ],
+   "a": {
+    "it": "Buon Natale da Brice e dal Gruppo di Preghiera! A Natale la Messa del Papa a San Pietro è uno dei momenti più emozionanti dell'anno.",
+    "en": "Merry Christmas from Brice and the Prayer Group! At Christmas the Pope's Mass at St Peter's is one of the most moving moments of the year."
+   }
+  }
+ ]
+}

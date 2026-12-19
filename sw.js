@@ -1,0 +1,13 @@
+/* Brice Atembina – app offline */
+const V='ba-v8',FV='ba-fonts-v1';
+const CORE=['./','index.html','aurelia.json','notizie.json','robots.txt','app/manifest.webmanifest','covers/brice.jpg','covers/pellegrini.jpg','covers/centauro.jpg','covers/fidati.jpg','covers/ambasciatore.jpg','covers/dadove.jpg','covers/angel.jpg','voce/musica.mp3','voce/welcome-it.mp3','voce/welcome-ln.mp3','app/icon-192.png','app/icon-512.png','app/icon-maskable-512.png','app/apple-touch-icon.png'];
+const EXTRA=['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(EXTRA.map(u=>fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{})))) ).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==FV).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+ // caratteri e librerie esterne: dalla cache, aggiornati in sottofondo
+ if(/fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com/.test(u.hostname)){
+  e.respondWith(caches.open(FV).then(c=>c.match(r).then(m=>{const f=fetch(r).then(res=>{c.put(r,res.clone());return res}).catch(()=>m);return m||f})));return}
+ if(u.origin!==location.origin)return; // meteo e traduzioni: solo online
+ // pagine e file del sito: prima la rete (sempre aggiornato), poi la copia salvata
+ e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):undefined))))});
