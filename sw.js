@@ -1,6 +1,6 @@
 /* Brice Atembina – app offline */
-const V='ba-v8',FV='ba-fonts-v1';
-const CORE=['./','index.html','aurelia.json','notizie.json','robots.txt','app/manifest.webmanifest','covers/brice.jpg','covers/pellegrini.jpg','covers/centauro.jpg','covers/fidati.jpg','covers/ambasciatore.jpg','covers/dadove.jpg','covers/angel.jpg','voce/musica.mp3','voce/welcome-it.mp3','voce/welcome-ln.mp3','app/icon-192.png','app/icon-512.png','app/icon-maskable-512.png','app/apple-touch-icon.png'];
+const V='ba-v9',FV='ba-fonts-v1';
+const CORE=['./','index.html','aurelia.json','notizie.json','privacy.html','robots.txt','app/manifest.webmanifest','covers/brice.jpg','covers/pellegrini.jpg','covers/centauro.jpg','covers/fidati.jpg','covers/ambasciatore.jpg','covers/dadove.jpg','covers/angel.jpg','voce/musica.mp3','voce/welcome-it.mp3','voce/welcome-ln.mp3','app/icon-192.png','app/icon-512.png','app/icon-maskable-512.png','app/apple-touch-icon.png'];
 const EXTRA=['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(EXTRA.map(u=>fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{})))) ).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==FV).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
