@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mappa del pellegrino · Pellegrini a Roma · Brice Atembina</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5e1824">
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="icon" href="app/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Source Sans 3",Segoe UI,Roboto,sans-serif;background:#fbf6ec;color:#2a1a12}
+header{background:linear-gradient(135deg,#5e1824,#2a0b11);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:1000}
+header h1{font:600 19px Georgia,serif;margin:0;flex:1}header a{color:#f0c674;text-decoration:none;font-weight:700;font-size:14px}
+select.lg{background:#2a0b11;color:#fff;border:1px solid #f0c674;border-radius:8px;padding:4px}
+#lock{max-width:520px;margin:40px auto;padding:26px 22px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center}
+#lock h2{font:600 26px Georgia,serif;color:#5e1824;margin:6px 0 10px}#lock p{line-height:1.55}
+#lock input{width:100%;font-size:20px;padding:12px;border:2px solid #d8a24a;border-radius:12px;text-align:center;letter-spacing:2px;text-transform:uppercase;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:#d8a24a;color:#2a0b11;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;border:2px solid #5e1824;color:#5e1824}.err{color:#b71c1c;font-weight:700;min-height:1.4em}
+#app[hidden],#lock[hidden]{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #eadcc6;-webkit-overflow-scrolling:touch}
+.chips button{flex:none;border:2px solid var(--c);background:#fff;color:#2a1a12;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--c);color:#fff}
+#map{height:52vh;min-height:300px;background:#eadcc6}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}
+ol#stops{list-style:none;margin:0;padding:0 12px 30px}
+#stops li{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06);display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start}
+.n{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+#stops b{font-size:16px}#stops p{margin:4px 0 8px;line-height:1.45;color:#5a4636;font-size:14.5px}
+#stops a{font-size:14px;font-weight:700;color:#5e1824}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:800;font-size:13px}
+.me{width:18px;height:18px;border-radius:50%;background:#1e88e5;border:3px solid #fff;box-shadow:0 0 0 6px rgba(30,136,229,.25)}
+.note{font-size:13px;color:#7a6650;padding:0 14px 8px}footer{font-size:13px;color:#7a6650;text-align:center;padding:16px 16px 40px;line-height:1.5}
+.off{background:#fff3cd;color:#6b4e00;padding:8px 12px;font-size:14px;display:none}.off.on{display:block}
+</style>
+</head>
+<body>
+<header><h1 data-k="t">🗺️ Mappa del pellegrino</h1><select class="lg" id="lg" aria-label="Lingua"><option value="it">IT</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select><a href="./" data-k="home">← Sito</a></header>
+
+<section id="lock">
+ <div style="font-size:54px">🔒</div>
+ <h2 data-k="lt">Riservata ai lettori</h2>
+ <p data-k="ld">Questa mappa è un regalo per chi ha la guida «Pellegrini a Roma». Inquadra il QR del Pellegrino nell'ultima pagina del libro e tocca «Mappa del pellegrino», oppure scrivi qui il codice che trovi su quella pagina.</p>
+ <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ROMA-XXXX-XXXX" aria-label="Codice">
+ <div class="err" id="err" role="alert"></div>
+ <button class="btn" id="unlock" data-k="lb">Sblocca la mappa</button>
+ <p style="margin-top:22px"><a class="btn o" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida" data-k="buy">Non hai ancora la guida? Acquistala</a></p>
+</section>
+
+<section id="app" hidden>
+ <div class="off" id="off" data-k="off">Sei offline: l'elenco e le indicazioni funzionano, la mappa mostra solo le zone già viste.</div>
+ <div class="chips" id="chips" role="toolbar"></div>
+ <div id="map" role="region" aria-label="Mappa"></div>
+ <div class="bar"><button class="btn" id="me" data-k="me">📍 Dove sono</button><a class="btn o" id="all" target="_blank" rel="noopener" data-k="all">🧭 Tutto il percorso in Maps</a></div>
+ <p class="note" data-k="nt">Le linee collegano le tappe nell'ordine della guida: non sono il percorso stradale. Per camminare usa «Indicazioni». Orari e aperture possono cambiare: controlla prima di andare.</p>
+ <ol id="stops"></ol>
+</section>
+<footer><span data-k="ft">Dalla guida «Pellegrini a Roma» di Brice Atembina. Il Gruppo di Preghiera Con Il Santo Padre è un'iniziativa non ufficiale.</span><br>Mappa © OpenStreetMap</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+__DATA__
+const H='__HASH__';
+const UI={
+it:{t:"🗺️ Mappa del pellegrino",home:"← Sito",lt:"Riservata ai lettori",ld:"Questa mappa è un regalo per chi ha la guida «Pellegrini a Roma». Inquadra il QR del Pellegrino nell'ultima pagina del libro e tocca «Mappa del pellegrino», oppure scrivi qui il codice che trovi su quella pagina.",lb:"Sblocca la mappa",buy:"Non hai ancora la guida? Acquistala",bad:"Codice non valido. Controlla e riprova.",off:"Sei offline: l'elenco e le indicazioni funzionano, la mappa mostra solo le zone già viste.",me:"📍 Dove sono",all:"🧭 Tutto il percorso in Maps",nt:"Le linee collegano le tappe nell'ordine della guida: non sono il percorso stradale. Per camminare usa «Indicazioni». Orari e aperture possono cambiare: controlla prima di andare.",dir:"Indicazioni →",ft:"Dalla guida «Pellegrini a Roma» di Brice Atembina. Il Gruppo di Preghiera Con Il Santo Padre è un'iniziativa non ufficiale.",np:"(senza punto sulla mappa: usa «Indicazioni»)",geo:"Posizione non disponibile: attiva la localizzazione per questo sito."},
+en:{t:"🗺️ The pilgrim's map",home:"← Site",lt:"For readers only",ld:"This map is a gift for owners of the guide «Pellegrini a Roma». Scan the Pilgrim's QR on the last page of the book and tap «Pilgrim's map», or type here the code you find on that page.",lb:"Unlock the map",buy:"Don't have the guide yet? Buy it",bad:"Invalid code. Please check and try again.",off:"You are offline: the list and directions work, the map shows only areas already seen.",me:"📍 Where am I",all:"🧭 Whole route in Maps",nt:"Lines join the stops in the guide's order: they are not the street route. To walk, use «Directions». Times and openings may change: check before you go.",dir:"Directions →",ft:"From the guide «Pellegrini a Roma» by Brice Atembina. The Prayer Group with the Holy Father is an unofficial initiative.",np:"(no pin on the map: use «Directions»)",geo:"Location unavailable: allow location for this site."},
+fr:{t:"🗺️ La carte du pèlerin",home:"← Site",lt:"Réservée aux lecteurs",ld:"Cette carte est un cadeau pour ceux qui ont le guide «Pellegrini a Roma». Scannez le QR du Pèlerin à la dernière page du livre et touchez «Carte du pèlerin», ou saisissez ici le code indiqué sur cette page.",lb:"Débloquer la carte",buy:"Vous n'avez pas encore le guide ? Achetez-le",bad:"Code non valide. Vérifiez et réessayez.",off:"Vous êtes hors ligne : la liste et l'itinéraire fonctionnent, la carte ne montre que les zones déjà vues.",me:"📍 Où suis-je",all:"🧭 Tout le parcours dans Maps",nt:"Les lignes relient les étapes dans l'ordre du guide : ce n'est pas le trajet routier. Pour marcher, utilisez «Itinéraire». Horaires et ouvertures peuvent changer : vérifiez avant d'y aller.",dir:"Itinéraire →",ft:"D'après le guide «Pellegrini a Roma» de Brice Atembina. Le Groupe de Prière avec le Saint-Père est une initiative non officielle.",np:"(pas de repère sur la carte : utilisez «Itinéraire»)",geo:"Position indisponible : autorisez la localisation pour ce site."},
+es:{t:"🗺️ El mapa del peregrino",home:"← Web",lt:"Reservado a los lectores",ld:"Este mapa es un regalo para quien tiene la guía «Pellegrini a Roma». Escanea el QR del Peregrino en la última página del libro y toca «Mapa del peregrino», o escribe aquí el código que aparece en esa página.",lb:"Desbloquear el mapa",buy:"¿Aún no tienes la guía? Cómprala",bad:"Código no válido. Revísalo e inténtalo de nuevo.",off:"Estás sin conexión: la lista y las indicaciones funcionan, el mapa muestra solo las zonas ya vistas.",me:"📍 Dónde estoy",all:"🧭 Todo el recorrido en Maps",nt:"Las líneas unen las etapas en el orden de la guía: no son el recorrido por calle. Para caminar usa «Indicaciones». Horarios y aperturas pueden cambiar: compruébalo antes de ir.",dir:"Indicaciones →",ft:"De la guía «Pellegrini a Roma» de Brice Atembina. El Grupo de Oración con el Santo Padre es una iniciativa no oficial.",np:"(sin punto en el mapa: usa «Indicaciones»)",geo:"Ubicación no disponible: permite la localización para este sitio."}};
+const FBK={ln:'fr',pt:'es'};let L='it';try{const s=localStorage.getItem('ba-lang')||'';L=UI[s]?s:(FBK[s]||(s&&s!=='it'?'en':'it'))}catch(_){}
+const u=k=>UI[L][k]||UI.it[k],ti=i=>IT[i][{it:0,en:1,fr:2,es:3}[L]];
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function ok(code){try{return (await sha(norm(code)))===H}catch(_){return false}}
+let map=null,layer=null,cur=0,meM=null;
+function paint(){document.documentElement.lang=L;document.querySelectorAll('[data-k]').forEach(e=>e.textContent=u(e.dataset.k));document.getElementById('lg').value=L;document.getElementById('code').placeholder='ROMA-XXXX-XXXX';if(!document.getElementById('app').hidden){chips();show(cur,false)}}
+function chips(){const c=document.getElementById('chips');c.innerHTML=IT.map((x,i)=>`<button type="button" style="--c:${x[4]}" aria-pressed="${i===cur}" data-i="${i}">${ti(i)}</button>`).join('')}
+const gq=n=>encodeURIComponent(n.replace(/\s*\(.*?\)/g,'')+', Roma');
+function dirUrl(id){const p=P[id];const far=['tf','scal','sseb','smp','sgbos','dpm','eur','fos','dam','aur','sagn','svis','ssal','spcr','sgas','sfel','spf','slor'].includes(id);return 'https://www.google.com/maps/dir/?api=1&destination='+(p[1]!=null?p[1]+','+p[2]:gq(p[0]))+'&travelmode='+(far?'transit':'walking')}
+function show(i,fit=true){cur=i;const it=IT[i],col=it[4];document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ document.getElementById('stops').innerHTML=it[5].map((id,k)=>{const p=P[id];return `<li style="--c:${col}"><div class="n">${k+1}</div><div><b>${p[0]}</b>${p[3]?`<p>${p[3]}</p>`:''}${p[1]==null?`<p><i>${u('np')}</i></p>`:''}<a href="${dirUrl(id)}" target="_blank" rel="noopener">${u('dir')}</a></div></li>`}).join('');
+ const pts=it[5].filter(id=>P[id][1]!=null);
+ const all=it[5].map(id=>P[id][1]!=null?P[id][1]+','+P[id][2]:gq(P[id][0]));
+ document.getElementById('all').href='https://www.google.com/maps/dir/?api=1&origin='+all[0]+'&destination='+all[all.length-1]+(all.length>2?'&waypoints='+all.slice(1,-1).slice(0,8).join('%7C'):'')+'&travelmode=walking';
+ if(!map)return;layer.clearLayers();const ll=[];
+ it[5].forEach((id,k)=>{const p=P[id];if(p[1]==null)return;const m=L_.marker([p[1],p[2]],{icon:L_.divIcon({className:'',html:`<div class="pin" style="--c:${col}"><span>${k+1}</span></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]})}).bindPopup(`<b>${p[0]}</b><br>${p[3]||''}<br><a href="${dirUrl(id)}" target="_blank" rel="noopener">${u('dir')}</a>`);layer.addLayer(m);ll.push([p[1],p[2]])});
+ if(ll.length>1)layer.addLayer(L_.polyline(ll,{color:col,weight:4,opacity:.75,dashArray:'6 8'}));
+ if(fit&&ll.length)map.fitBounds(ll,{padding:[40,40],maxZoom:16})}
+let L_=null;
+function start(){document.getElementById('lock').hidden=true;document.getElementById('app').hidden=false;
+ if(window.L&&window.L.map){L_=window.L;map=L_.map('map',{zoomControl:true}).setView([41.895,12.49],13);
+  L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L_.layerGroup().addTo(map)}
+ else document.getElementById('map').style.display='none';
+ chips();show(0);paint()}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);if(map)document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'})}});
+document.getElementById('me').onclick=()=>{if(!navigator.geolocation||!map){alert(u('geo'));return}navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];if(meM)meM.remove();meM=L_.marker(ll,{icon:L_.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);map.setView(ll,15)},()=>alert(u('geo')),{enableHighAccuracy:true,timeout:10000})};
+document.getElementById('lg').onchange=e=>{L=e.target.value;try{localStorage.setItem('ba-lang',L)}catch(_){}paint()};
+async function tryCode(c){if(await ok(c)){try{localStorage.setItem('ba-map','1')}catch(_){}history.replaceState(null,'',location.pathname);start();return true}return false}
+document.getElementById('unlock').onclick=async()=>{const v=document.getElementById('code').value;if(!(await tryCode(v)))document.getElementById('err').textContent=u('bad')};
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+const upOff=()=>document.getElementById('off').classList.toggle('on',!navigator.onLine);addEventListener('online',upOff);addEventListener('offline',upOff);upOff();
+paint();
+(async()=>{let un=false;try{un=localStorage.getItem('ba-map')==='1'}catch(_){}const k=(location.hash.match(/k=([^&]+)/)||[])[1];if(k&&await tryCode(decodeURIComponent(k)))return;if(un)start()})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
