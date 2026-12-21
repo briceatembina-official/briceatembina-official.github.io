@@ -1,0 +1,1 @@
+Sorgente del sito: modifica _src/master.html, poi esegui: python3 _src/build.py . (dalla cartella del sito) per rigenerare tutte le pagine.
