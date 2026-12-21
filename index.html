@@ -1137,7 +1137,7 @@ const AP={"ios": {"it": "Su iPhone: tocca Condividi ⬆︎ in Safari, poi «Aggi
  const gap=ms=>new Promise(r=>setTimeout(r,ms));
  window.sayWelcome=async()=>{duck(true);try{speechSynthesis.cancel()}catch(_){}
   await file('voce/welcome-it.mp3');await gap(250);
-  await speak(curL==='fr'||curL==='ln'?[document.querySelector('#welcome .wm')?.textContent||SH.fr[0],'fr-FR']:SH.fr);await gap(200);
+  if(curL==='fr'||curL==='ln')await file('voce/welcome-fr.mp3');else await speak(SH.fr);await gap(200);
   await speak(SH.en);await gap(250);
   await file('voce/welcome-ln.mp3');await gap(200);
   await speak(SH.de);
