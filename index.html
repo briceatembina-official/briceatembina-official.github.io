@@ -1262,7 +1262,7 @@ const rp=()=>{const h=tx(PH,curL);document.getElementById('przH').textContent=h[
  const ml=(document.querySelector('.chan a[href^="mailto:"]')||{getAttribute:()=>'mailto:'}).getAttribute('href').slice(7).split('?')[0];
  PZ.forEach(([id,t,pr,d])=>{const c=document.createElement('div');c.className='prc'+(id==='c2'?' hl':'');c.innerHTML='<b></b><span class="pr"></span><p></p><a class="btn"></a>';
   c.querySelector('b').textContent=tx(t,curL);c.querySelector('.pr').textContent=tx(pr,curL);c.querySelector('p').textContent=tx(d,curL);
-  const a=c.querySelector('a');a.textContent=id==='free'?h[3]:h[2];const PAY={c1:'https://payhip.com/b/jtVSx',c2:'https://payhip.com/b/toAw0'};if(PAY[id]){a.href=PAY[id];a.target='_blank';a.rel='noopener'}else a.href='mailto:'+ml+'?subject='+encodeURIComponent(h[4]+': '+tx(t,curL)+' ('+tx(pr,curL)+')');g.appendChild(c)})};
+  const a=c.querySelector('a');a.textContent=id==='free'?h[3]:h[2];const PAY={c1:'https://payhip.com/b/jtVSx',c3:'https://payhip.com/b/VLKea',c2:'https://payhip.com/b/toAw0'};if(PAY[id]){a.href=PAY[id];a.target='_blank';a.rel='noopener'}else a.href='mailto:'+ml+'?subject='+encodeURIComponent(h[4]+': '+tx(t,curL)+' ('+tx(pr,curL)+')');g.appendChild(c)})};
 rp();document.getElementById('lang').addEventListener('change',()=>setTimeout(rp,0));}
 const rd=document.getElementById('anteprima');const sync=()=>{const on=location.hash==='#anteprima';document.body.style.overflow=on?'hidden':'';if(on)rd.scrollTop=0};addEventListener('hashchange',sync);sync();
 document.getElementById('lang').addEventListener('change',e=>{render(e.target.value);tick();tr.scrollLeft=cur*tr.clientWidth;mark()});
