@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://briceatembina-official.github.io/sitemap.xml
+Disallow: /mappa.html
