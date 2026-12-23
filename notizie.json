@@ -21,6 +21,38 @@
    },
    "link": "https://www.google.com/maps/search/?api=1&query=Santa+Maria+del+Suffragio+Via+Giulia+59+Roma",
    "dal": "2026-12-22"
+  },
+  {
+   "testo": {
+    "it": "🕯️ Accendi una candela per Papa Leone con il Gruppo di Preghiera: un tocco, da tutto il mondo",
+    "en": "🕯️ Light a candle for Pope Leo with the Prayer Group: one tap, from all over the world",
+    "fr": "🕯️ Allume une bougie pour le Pape Léon avec le Groupe de prière : un geste, du monde entier",
+    "es": "🕯️ Enciende una vela por el Papa León con el Grupo de Oración: un toque, desde todo el mundo"
+   },
+   "link": "https://sites.google.com/view/gruppodipreghierasantopadre",
+   "gruppo": true
+  },
+  {
+   "testo": {
+    "it": "💌 Crea il tuo biglietto di auguri con il tuo nome sul sito del Gruppo di Preghiera",
+    "en": "💌 Create your greeting card with your name on the Prayer Group website",
+    "fr": "💌 Crée ta carte de vœux avec ton prénom sur le site du Groupe de prière",
+    "es": "💌 Crea tu tarjeta de felicitación con tu nombre en la web del Grupo de Oración"
+   },
+   "link": "https://sites.google.com/view/gruppodipreghierasantopadre",
+   "dal": "2026-12-20",
+   "al": "2027-01-06",
+   "gruppo": true
+  },
+  {
+   "testo": {
+    "it": "🧭 Vieni a Roma? Pellegrinaggi e accompagnamento con il Gruppo di Preghiera, su appuntamento",
+    "en": "🧭 Coming to Rome? Pilgrimages and personal companion with the Prayer Group, by appointment",
+    "fr": "🧭 Tu viens à Rome ? Pèlerinages et accompagnement avec le Groupe de prière, sur rendez-vous",
+    "es": "🧭 ¿Vienes a Roma? Peregrinaciones y acompañamiento con el Grupo de Oración, con cita previa"
+   },
+   "link": "https://sites.google.com/view/gruppodipreghierasantopadre",
+   "gruppo": true
   }
  ],
  "curiosita": []
