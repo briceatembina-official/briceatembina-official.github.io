@@ -13,12 +13,12 @@ def find_el(s,marker):
         if depth==0: return i,m.end()
     raise Exception('unbalanced '+marker)
 EL={ # chiave: marcatore di apertura
-'hero':'<section class="hero" id="top">','home':'<section class="home" id="home"','mondo':'<section class="wau" id="mondo">','stats':'<section class="stats">',
+'hero':'<section class="hero" id="top">','natale':'<section id="natale"','home':'<section class="home" id="home"','mondo':'<section class="wau" id="mondo">','stats':'<section class="stats">',
 'appb':'<section class="appb" id="appb">','clocks':'<section class="clocks"','ban':'<section class="ban"','sapevi':'<section id="sapevi"','lavori':'<section id="lavori">',
 'libri':'<section id="libri">','gruppo':'<section id="gruppo">','kit':'<section id="kit"','quote':'<section class="quote">','chi':'<section id="chi">','consulenza':'<section id="consulenza">',
 'collabora':'<section id="collabora">','stampa':'<section id="stampa">'}
 PAGES=[
- ('index.html',None,['hero','home','mondo','stats','appb','clocks','ban','sapevi','lavori','quote'],None,None),
+ ('index.html',None,['natale','hero','home','mondo','stats','appb','clocks','ban','sapevi','lavori','quote'],None,None),
  ('libri.html','nLibri',['libri'],"Libri di Brice Atembina — Pellegrini a Roma, Il Centauro, L'Ambasciatore dimenticato","Tutti i libri di Brice Atembina, scrittore a Roma: la guida «Pellegrini a Roma» in 12 lingue, il romanzo e le nuove uscite 2027, con anteprima gratuita."),
  ('pellegrini.html','nGruppo',['gruppo','kit','sapevi'],"Pellegrini a Roma — Gruppo di Preghiera Con Il Santo Padre · Brice Atembina","Per i pellegrini a Roma: il Gruppo di Preghiera Con Il Santo Padre (iniziativa non ufficiale), la mappa del pellegrino e i tour culturali VIP."),
  ('servizi.html','nCs',['consulenza'],"Consulenze per scrittori e B&B — prezzi · Brice Atembina","Consulenze online di Brice Atembina: scrivere e pubblicare un libro su Amazon, avviare un B&B e annunci professionali. Prezzi chiari, prenotazione online."),
