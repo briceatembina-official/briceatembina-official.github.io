@@ -1049,7 +1049,7 @@ function churchRender(){var c=(NEWS[cur]||{}).ch,box=$("cnl");box.innerHTML="";
 window.newsLoad=function(force){var l=cur,LT=T;NEWS[l]=NEWS[l]||{};var c=NEWS[l];tickerRender();churchRender();
  if(!force&&c.t&&Date.now()-c.t<9e5)return;c.t=Date.now();
  rss("https://www.vaticannews.va/"+LT.vn+".rss.xml").catch(function(){return rss("https://news.google.com/rss/search?q="+encodeURIComponent(LT.cq)+"&"+LT.gn)}).then(function(i){c.ch=i;if(l===cur){tickerRender();churchRender()}}).catch(function(){});
- rss("https://news.google.com/rss/headlines/section/topic/WORLD?"+LT.gn).then(function(i){c.wo=i;if(l===cur)tickerRender()}).catch(function(){})};
+ c.wo=[]; /* solo notizie della Chiesa: niente guerre né politica (regola del Gruppo) */};
 setInterval(function(){newsLoad(true)},9e5);
 
 /* ---------- CONTATORE VISITE ---------- */
