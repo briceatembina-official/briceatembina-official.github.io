@@ -1,0 +1,9 @@
+{
+ "istruzioni": "Viaggi apostolici del Papa GIA' CONFERMATI dalla Sala Stampa della Santa Sede. Aggiornato in automatico. Le date 'dal'/'al' nel formato AAAA-MM-GG; dopo 'al' il viaggio sparisce da solo.",
+ "viaggi": [
+  {"dal": "2027-05-15", "al": "2027-05-17",
+   "luogo": {"it": "Croazia e Slovenia", "en": "Croatia and Slovenia", "es": "Croacia y Eslovenia", "fr": "Croatie et Slovénie", "pt": "Croácia e Eslovénia", "de": "Kroatien und Slowenien", "pl": "Chorwacja i Słowenia"},
+   "date": {"it": "15–17 maggio 2027", "en": "15–17 May 2027", "es": "15–17 de mayo de 2027", "fr": "15–17 mai 2027", "pt": "15–17 de maio de 2027", "de": "15.–17. Mai 2027", "pl": "15–17 maja 2027"},
+   "fonte": "https://www.vaticannews.va/en/pope/news/2026-12/pope-to-visit-croatia-and-slovenia-in-may-2027.html"}
+ ]
+}

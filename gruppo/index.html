@@ -547,6 +547,20 @@ body.hasfx{padding-bottom:84px}
  <div class="cnl" id="cnl"></div>
  <a class="btn cnb" id="cn_a" href="https://www.vaticannews.va/it.html" target="_blank" rel="noopener"><span id="cn_b">Tutte le notizie della Chiesa</span> →</a>
 </section>
+<section class="cn" id="vgg" hidden style="margin-top:12px">
+ <div class="cnh"><span class="lb" id="vg_l">✈️ PROSSIMI VIAGGI DEL PAPA</span></div>
+ <div class="cnl" id="vgl"></div>
+</section>
+<script>
+(function(){var H={it:"✈️ PROSSIMI VIAGGI DEL PAPA",en:"✈️ THE POPE'S UPCOMING TRIPS",es:"✈️ PRÓXIMOS VIAJES DEL PAPA",fr:"✈️ PROCHAINS VOYAGES DU PAPE",pt:"✈️ PRÓXIMAS VIAGENS DO PAPA",de:"✈️ KOMMENDE REISEN DES PAPSTES",pl:"✈️ NAJBLIŻSZE PODRÓŻE PAPIEŻA"},C={it:"confermato dalla Santa Sede",en:"confirmed by the Holy See",es:"confirmado por la Santa Sede",fr:"confirmé par le Saint-Siège",pt:"confirmado pela Santa Sé",de:"vom Heiligen Stuhl bestätigt",pl:"potwierdzone przez Stolicę Apostolską"},V=[];
+ function lg(){var l=(document.documentElement.lang||"it").slice(0,2);return H[l]?l:"en"}
+ function draw(){var l=lg(),box=document.getElementById("vgl"),today=new Date().toISOString().slice(0,10);document.getElementById("vg_l").textContent=H[l];box.innerHTML="";
+  var list=V.filter(function(v){return !v.al||v.al>=today});list.forEach(function(v){var a=document.createElement("a");a.href=v.fonte||"https://www.vaticannews.va";a.target="_blank";a.rel="noopener";var sp=document.createElement("span");sp.textContent=((v.luogo||{})[l]||(v.luogo||{}).en||"")+" · "+((v.date||{})[l]||(v.date||{}).en||"");var sm=document.createElement("small");sm.textContent="✔️ "+C[l];sp.appendChild(sm);a.appendChild(sp);box.appendChild(a)});
+  document.getElementById("vgg").hidden=!list.length}
+ fetch("https://briceatembina-official.github.io/viaggi.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){V=(j&&j.viaggi)||[];draw()}).catch(function(){});
+ try{new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+})();
+</script>
 <section class="cn" id="bsg" style="margin-top:12px">
  <div class="cnh"><span class="lb" id="bs_l">📰 BOLLETTINO DELLA SANTA SEDE</span><span class="cnlv"><i></i>LIVE</span></div>
  <p id="bs_s" style="margin:4px 0 8px;font-size:15px;opacity:.85">Nomine, rinunce, udienze del Papa, concistori e cardinali: dalla Sala Stampa della Santa Sede, appena pubblicati.</p>
