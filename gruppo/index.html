@@ -433,14 +433,16 @@ body.hasfx{padding-bottom:84px}
 <button type="button" id="pod_b" style="display:block;width:100%;border:0;padding:16px;font:800 22px/1.2 system-ui,sans-serif;background:#d8a24a;color:#1d1416;cursor:pointer">🔊 Tocca qui per ascoltare</button>
 </section>
 <script>
-(function(){var L="UUUkChRXkP5to4PBgUe8HMYw",B="https://www.youtube-nocookie.com/embed/videoseries?list="+L+"&playsinline=1&rel=0&cc_load_policy=1&hl=",
+(function(){var B="https://www.youtube-nocookie.com/embed/",Q="?playsinline=1&rel=0&cc_load_policy=1&hl=",vid="",
  P={it:["🎙️ L'ultimo podcast","🔊 Tocca qui per ascoltare"],en:["🎙️ The latest podcast","🔊 Tap here to listen"],es:["🎙️ El último pódcast","🔊 Toca aquí para escuchar"],pt:["🎙️ O último podcast","🔊 Toque aqui para ouvir"],fr:["🎙️ Le dernier podcast","🔊 Touchez ici pour écouter"],de:["🎙️ Der neueste Podcast","🔊 Hier tippen zum Anhören"],pl:["🎙️ Najnowszy podcast","🔊 Dotknij, aby posłuchać"]};
  function lg(){var l=(document.documentElement.lang||"it").slice(0,2);return P[l]?l:"en"}
- var f=document.getElementById("pod_f"),b=document.getElementById("pod_b"),t=document.getElementById("pod_t");
+ var sec=document.getElementById("pod"),f=document.getElementById("pod_f"),b=document.getElementById("pod_b"),t=document.getElementById("pod_t");
+ sec.hidden=true;
  function txt(){var x=P[lg()];t.textContent=x[0];b.textContent=x[1]}
- txt();setTimeout(txt,1500);try{new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
- f.src=B+lg()+"&autoplay=1&mute=1";
- b.addEventListener("click",function(){f.src=B+lg()+"&autoplay=1&mute=0";b.style.display="none"});
+ txt();try{new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+ var n=0,iv=setInterval(function(){n++;var a=document.getElementById("yv"),m=a&&/[?&]v=([\w-]{11})/.exec(a.href||"");
+  if(m){clearInterval(iv);vid=m[1];f.src=B+vid+Q+lg()+"&autoplay=1&mute=1";sec.hidden=false;txt()}else if(n>40)clearInterval(iv)},500);
+ b.addEventListener("click",function(){if(!vid)return;f.src=B+vid+Q+lg()+"&autoplay=1&mute=0";b.style.display="none"});
 })();
 </script>
 <header class="hero">
