@@ -427,6 +427,22 @@ body.hasfx{padding-bottom:84px}
 <div class="apm" id="apm" hidden><div class="apc" role="dialog" aria-modal="true"><img src="https://briceatembina-official.github.io/gruppo/icon-192.png" alt="" width="72" height="72"><b id="ap_t"></b><span id="ap_s"></span><a href="#" id="ap_go" role="button" hidden></a><p id="ap_i"></p><p id="ap_a"></p><p id="ap_w" hidden style="background:#fff4d6;color:#3a2a00;border-radius:10px;padding:10px;font-weight:600"></p><a href="#" id="ap_ch" role="button" hidden style="display:block;margin:6px 0;padding:10px;border-radius:12px;background:#1a73e8;color:#fff;text-decoration:none;font-weight:700"></a><button type="button" id="ap_sh" style="display:block;width:100%;margin:6px 0;padding:10px;border-radius:12px;border:0;background:#25d366;color:#fff;font-weight:700"></button><button type="button" id="ap_ok"></button></div></div>
 <div class="nt" id="nt"><span class="ntl"><i></i><b id="nm_l">CHIESA E MONDO</b></span><div class="ntw"><div class="ntr" id="ntr"></div></div></div>
 <a class="yv" id="yv" href="https://www.youtube.com/@PreghieraPapa" target="_blank" rel="noopener" hidden><img id="yv_i" alt="" width="96" height="54"><span><b id="yv_k"></b><i id="yv_t"></i></span><em id="yv_b"></em></a>
+<section id="pod" aria-label="Podcast" style="margin:10px 0;border:2px solid #d8a24a;border-radius:18px;overflow:hidden;background:#0b1430">
+<div style="padding:12px 14px 8px;color:#f3d9a4;font:700 20px/1.3 Georgia,serif" id="pod_t">🎙️ L'ultimo podcast</div>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe id="pod_f" title="Podcast" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager"></iframe></div>
+<button type="button" id="pod_b" style="display:block;width:100%;border:0;padding:16px;font:800 22px/1.2 system-ui,sans-serif;background:#d8a24a;color:#1d1416;cursor:pointer">🔊 Tocca qui per ascoltare</button>
+</section>
+<script>
+(function(){var L="UUUkChRXkP5to4PBgUe8HMYw",B="https://www.youtube-nocookie.com/embed/videoseries?list="+L+"&playsinline=1&rel=0&cc_load_policy=1&hl=",
+ P={it:["🎙️ L'ultimo podcast","🔊 Tocca qui per ascoltare"],en:["🎙️ The latest podcast","🔊 Tap here to listen"],es:["🎙️ El último pódcast","🔊 Toca aquí para escuchar"],pt:["🎙️ O último podcast","🔊 Toque aqui para ouvir"],fr:["🎙️ Le dernier podcast","🔊 Touchez ici pour écouter"],de:["🎙️ Der neueste Podcast","🔊 Hier tippen zum Anhören"],pl:["🎙️ Najnowszy podcast","🔊 Dotknij, aby posłuchać"]};
+ function lg(){var l=(document.documentElement.lang||"it").slice(0,2);return P[l]?l:"en"}
+ var f=document.getElementById("pod_f"),b=document.getElementById("pod_b"),t=document.getElementById("pod_t");
+ function txt(){var x=P[lg()];t.textContent=x[0];b.textContent=x[1]}
+ txt();setTimeout(txt,1500);try{new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+ f.src=B+lg()+"&autoplay=1&mute=1";
+ b.addEventListener("click",function(){f.src=B+lg()+"&autoplay=1&mute=0";b.style.display="none"});
+})();
+</script>
 <header class="hero">
 <svg class="hsvg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
