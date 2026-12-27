@@ -1,0 +1,22 @@
+name: Notifiche automatiche del Gruppo
+on:
+  schedule:
+    - cron: "7 * * * *"   # ogni ora; lo script controlla l'ora di Roma
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Invia una notifica di prova adesso"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  invia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Invia le notifiche previste
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: |
+          if [ "${{ inputs.prova }}" = "true" ]; then python3 _tools/notifiche.py --test; else python3 _tools/notifiche.py; fi
