@@ -547,6 +547,37 @@ body.hasfx{padding-bottom:84px}
  <div class="cnl" id="cnl"></div>
  <a class="btn cnb" id="cn_a" href="https://www.vaticannews.va/it.html" target="_blank" rel="noopener"><span id="cn_b">Tutte le notizie della Chiesa</span> →</a>
 </section>
+<section class="cn" id="bsg" style="margin-top:12px">
+ <div class="cnh"><span class="lb" id="bs_l">📰 BOLLETTINO DELLA SANTA SEDE</span><span class="cnlv"><i></i>LIVE</span></div>
+ <p id="bs_s" style="margin:4px 0 8px;font-size:15px;opacity:.85">Nomine, rinunce, udienze del Papa, concistori e cardinali: dalla Sala Stampa della Santa Sede, appena pubblicati.</p>
+ <div class="cnl" id="bsl"></div>
+ <a class="btn cnb" id="bs_a" href="https://press.vatican.va/content/salastampa/it/bollettino.html" target="_blank" rel="noopener"><span id="bs_b">Tutto il Bollettino</span> →</a>
+</section>
+<section id="rvw" style="margin:12px 0;padding:16px;border:2px solid #d8a24a;border-radius:18px;text-align:center;background:#0b1430;color:#fff">
+ <div style="font:800 20px/1.3 Georgia,serif;color:#f3d9a4" id="rv_t">⭐ Hai la guida «Pellegrini a Roma»?</div>
+ <p style="margin:6px 0 12px" id="rv_s">Lascia due righe sincere su Amazon: aiuti altri pellegrini a scoprirla. Grazie di cuore!</p>
+ <a id="rv_b" href="https://amzn.eu/d/01eGlbS5" target="_blank" rel="noopener" style="display:inline-block;padding:14px 22px;border-radius:14px;background:#d8a24a;color:#1d1416;font:800 19px system-ui,sans-serif;text-decoration:none">⭐ Scrivi la tua recensione</a>
+</section>
+<script>
+(function(){var X={it:["📰 BOLLETTINO DELLA SANTA SEDE","Nomine, rinunce, udienze del Papa, concistori e cardinali: dalla Sala Stampa della Santa Sede, appena pubblicati.","Tutto il Bollettino","⭐ Hai la guida «Pellegrini a Roma»?","Lascia due righe sincere su Amazon: aiuti altri pellegrini a scoprirla. Grazie di cuore!","⭐ Scrivi la tua recensione","it"],
+ en:["📰 HOLY SEE PRESS BULLETIN","Appointments, resignations, the Pope's audiences, consistories and cardinals: from the Holy See Press Office, as soon as they are published.","The full Bulletin","⭐ Do you have the guide «Pellegrini a Roma»?","Leave a couple of honest lines on Amazon: you help other pilgrims find it. Thank you!","⭐ Write your review","en"],
+ es:["📰 BOLETÍN DE LA SANTA SEDE","Nombramientos, renuncias, audiencias del Papa, consistorios y cardenales: de la Sala de Prensa de la Santa Sede, recién publicados.","Todo el Boletín","⭐ ¿Tienes la guía «Pellegrini a Roma»?","Deja dos líneas sinceras en Amazon: ayudas a otros peregrinos a descubrirla. ¡Gracias!","⭐ Escribe tu reseña","es"],
+ fr:["📰 BULLETIN DU SAINT-SIÈGE","Nominations, renonciations, audiences du Pape, consistoires et cardinaux : de la Salle de presse du Saint-Siège, dès leur publication.","Tout le Bulletin","⭐ Vous avez le guide «Pellegrini a Roma» ?","Laissez deux lignes sincères sur Amazon : vous aidez d'autres pèlerins à le découvrir. Merci !","⭐ Écrire votre avis","en"],
+ pt:["📰 BOLETIM DA SANTA SÉ","Nomeações, renúncias, audiências do Papa, consistórios e cardeais: da Sala de Imprensa da Santa Sé, assim que publicados.","Todo o Boletim","⭐ Tem o guia «Pellegrini a Roma»?","Deixe duas linhas sinceras na Amazon: ajuda outros peregrinos a descobri-lo. Obrigado!","⭐ Escreva a sua avaliação","en"],
+ de:["📰 BULLETIN DES HEILIGEN STUHLS","Ernennungen, Rücktritte, Audienzen des Papstes, Konsistorien und Kardinäle: vom Presseamt des Heiligen Stuhls, sobald sie erscheinen.","Das ganze Bulletin","⭐ Haben Sie den Führer «Pellegrini a Roma»?","Schreiben Sie zwei ehrliche Zeilen auf Amazon: Sie helfen anderen Pilgern. Danke!","⭐ Rezension schreiben","en"],
+ pl:["📰 BIULETYN STOLICY APOSTOLSKIEJ","Nominacje, rezygnacje, audiencje Papieża, konsystorze i kardynałowie: z Biura Prasowego Stolicy Apostolskiej, zaraz po publikacji.","Cały Biuletyn","⭐ Masz przewodnik «Pellegrini a Roma»?","Napisz dwa szczere zdania na Amazonie: pomożesz innym pielgrzymom. Dziękujemy!","⭐ Napisz opinię","en"]};
+ var last="",cache={};
+ function lg(){var l=(document.documentElement.lang||"it").slice(0,2);return X[l]?l:"en"}
+ function $$(i){return document.getElementById(i)}
+ function draw(){var l=lg(),x=X[l],fl=x[6];$$("bs_l").textContent=x[0];$$("bs_s").textContent=x[1];$$("bs_b").textContent=x[2];$$("rv_t").textContent=x[3];$$("rv_s").textContent=x[4];$$("rv_b").textContent=x[5];
+  $$("bs_a").href="https://press.vatican.va/content/salastampa/"+fl+"/bollettino.html";
+  if(last===fl)return;last=fl;load(fl)}
+ function show(items){var box=$$("bsl");box.innerHTML="";items.slice(0,6).forEach(function(it){var a=document.createElement("a");a.href=it.link;a.target="_blank";a.rel="noopener";var sp=document.createElement("span");sp.textContent=(it.title||"").replace(/\s+/g," ").trim();var sm=document.createElement("small");sm.textContent="Sala Stampa della Santa Sede"+(it.pubDate?" · "+String(it.pubDate).slice(0,10):"");sp.appendChild(sm);a.appendChild(sp);box.appendChild(a)});$$("bsg").hidden=!items.length}
+ function load(fl){if(cache[fl])return show(cache[fl]);fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://press.vatican.va/content/salastampa/"+fl+"/bollettino.feedrss.xml")).then(function(r){return r.json()}).then(function(j){if(!j||j.status!=="ok"||!j.items)throw 0;cache[fl]=j.items;if(last===fl)show(j.items)}).catch(function(){$$("bsg").hidden=true})}
+ draw();try{new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+ setInterval(function(){cache={};var f=last;last="";draw()},9e5);
+})();
+</script>
 <a class="ib" id="ib" href="https://www.instagram.com/briceatembina/" target="_blank" rel="noopener"><span class="ibi" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg></span><span class="ibt"><b id="ib_t">📸 Segui Brice su Instagram</b><span>@briceatembina · <span id="ib_s">Foto, pellegrinaggi e preghiere ogni giorno</span></span></span><span class="ibf">+</span></a>
 <a class="sb" id="sb" href="https://briceatembina-official.github.io" target="_blank" rel="noopener"><div class="sbh"><span class="sbm" aria-hidden="true">BA</span><div><span class="sbk" id="sb_k">SITO UFFICIALE DELL'AUTORE</span><b class="sbn">Brice Atembina</b><span class="sbr" id="sb_s"></span></div></div><div class="sbc"><span>📖 Pellegrini a Roma</span><span id="sb_c">✨ Nuovi libri in arrivo</span></div><span class="sbb" id="sb_b">🌐 Visita il sito ufficiale →</span></a>
 <a class="pc" id="pc" href="https://www.youtube.com/@PreghieraPapa" target="_blank" rel="noopener"><span class="pci" aria-hidden="true">🎙️</span><span class="ibt"><b><span id="pc_t">Il podcast di Brice</span><span class="pcw" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i></span></b><span id="pc_s">«Pellegrini a Roma»: un nuovo episodio ogni giorno, in più lingue</span></span><span class="pcb" id="pc_b">▶ Ascolta</span></a>
