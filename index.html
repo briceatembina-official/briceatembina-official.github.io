@@ -307,6 +307,31 @@ html[data-season=natale] .hero::before,html[data-season=avvento] .hero::before{c
 </style>
 <button type="button" id="xsn" aria-pressed="true" data-t="xsn">❄️ Neve</button>
 <div class="wrap"><div class="xstar" aria-hidden="true">⭐</div><h2 id="xmH" data-t="xh">🎄 Buon Natale da Roma</h2><p class="xs" data-t="xs">Un augurio nuovo ogni giorno, fino all'Epifania.</p>
+<div id="ny27" hidden style="margin:0 auto 22px;max-width:560px;background:rgba(240,198,116,.12);border:2px solid #f0c674;border-radius:18px;padding:16px 14px">
+<p id="nyT" style="margin:0 0 8px;font-weight:700;font-size:1.15em;color:#f0c674"></p>
+<div id="nyC" style="display:flex;gap:10px;justify-content:center;font:700 30px/1 Cinzel,Georgia,serif"></div>
+<p id="nyS" style="margin:10px 0 12px;opacity:.9"></p>
+<a id="nyB" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida" target="_blank" rel="noopener" style="display:inline-block;background:#f0c674;color:#10213a;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none"></a>
+</div>
+<script>(function(){
+var NY=Date.parse('2027-01-01T00:00:00+01:00'),END=Date.parse('2027-01-07T00:00:00+01:00');
+var T={it:['🎆 Conto alla rovescia per il 2027, da Roma','giorni','ore','min','sec','Inizia l\'anno nuovo con un sogno: Roma. La guida del pellegrino ti aspetta.','🎉 Buon Anno 2027 da Roma!','Che sia l\'anno del tuo pellegrinaggio a Roma. Pasqua 2027 è il 28 marzo.','📖 Scopri la guida'],
+en:['🎆 Countdown to 2027, from Rome','days','hrs','min','sec','Start the new year with a dream: Rome. Your pilgrim\'s guide is waiting.','🎉 Happy New Year 2027 from Rome!','May this be the year of your pilgrimage to Rome. Easter 2027 is on 28 March.','📖 Discover the guide'],
+fr:['🎆 Compte à rebours vers 2027, depuis Rome','jours','h','min','s','Commencez la nouvelle année avec un rêve : Rome. Votre guide du pèlerin vous attend.','🎉 Bonne année 2027 depuis Rome !','Que ce soit l\'année de votre pèlerinage à Rome. Pâques 2027 tombe le 28 mars.','📖 Découvrir le guide'],
+es:['🎆 Cuenta atrás para 2027, desde Roma','días','h','min','s','Empieza el año nuevo con un sueño: Roma. Tu guía del peregrino te espera.','🎉 ¡Feliz Año Nuevo 2027 desde Roma!','Que sea el año de tu peregrinación a Roma. La Pascua 2027 es el 28 de marzo.','📖 Descubre la guía'],
+de:['🎆 Countdown bis 2027, aus Rom','Tage','Std','Min','Sek','Beginnen Sie das neue Jahr mit einem Traum: Rom. Ihr Pilgerführer wartet.','🎉 Frohes neues Jahr 2027 aus Rom!','Möge es das Jahr Ihrer Pilgerreise nach Rom sein. Ostern 2027 ist am 28. März.','📖 Den Führer entdecken'],
+pt:['🎆 Contagem regressiva para 2027, de Roma','dias','h','min','s','Comece o ano novo com um sonho: Roma. O seu guia do peregrino espera por si.','🎉 Feliz Ano Novo 2027 de Roma!','Que seja o ano da sua peregrinação a Roma. A Páscoa 2027 é a 28 de março.','📖 Descobrir o guia'],
+pl:['🎆 Odliczanie do 2027, z Rzymu','dni','godz.','min','sek','Zacznij nowy rok od marzenia: Rzym. Twój przewodnik pielgrzyma czeka.','🎉 Szczęśliwego Nowego Roku 2027 z Rzymu!','Niech to będzie rok Twojej pielgrzymki do Rzymu. Wielkanoc 2027 to 28 marca.','📖 Poznaj przewodnik'],
+ln:['🎆 Tozali kotánga mikolo tii 2027, uta na Roma','mikolo','ngonga','min','sek','Bandá mobu ya sika na ndoto: Roma.','🎉 Bonana malamu 2027 uta na Roma!','Tika ezala mobu ya mobembo na yo ya losambo na Roma.','📖 Tala buku']};
+var el=document.getElementById('ny27');if(!el)return;
+function lg(){var l=(document.documentElement.lang||'it').slice(0,2);return T[l]?l:'en'}
+function tick(){var now=Date.now();if(now>=END){el.hidden=true;return}el.hidden=false;var t=T[lg()],c=document.getElementById('nyC');
+document.getElementById('nyB').textContent=t[8];
+if(now<NY){var d=NY-now,v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+document.getElementById('nyT').textContent=t[0];document.getElementById('nyS').textContent=t[5];
+c.innerHTML=v.map(function(x,i){return '<span style="min-width:62px;background:#0a1424;border-radius:10px;padding:8px 4px">'+String(x).padStart(2,'0')+'<small style="display:block;font:600 12px system-ui;opacity:.8;margin-top:4px">'+t[i+1]+'</small></span>'}).join('')}
+else{document.getElementById('nyT').textContent=t[6];document.getElementById('nyS').textContent=t[7];c.innerHTML='<span style="font-size:44px">🎆 2027 🎆</span>'}}
+tick();setInterval(tick,1000)})();</script>
 <p class="xday" id="xday"></p><div class="xcd" id="xcd" hidden></div>
 <div class="xcard"><h3 data-t="xch">✉️ Il tuo biglietto di auguri da Roma</h3><p data-t="xcp">Scrivi il tuo nome e mandalo a chi vuoi bene.</p>
 <div class="xf"><input id="xname" maxlength="40" autocomplete="name" aria-label="Nome"><input id="xto" maxlength="40" aria-label="Destinatario"><button type="button" class="btn" id="xgo" data-t="xcb">Crea il biglietto</button></div>
@@ -603,7 +628,7 @@ footer{border-top:1px solid #ffffff2a;padding-top:22px;font-size:14px;color:#f1d
 #pvbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;max-width:720px;margin:0 auto;background:#2a0b11;color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.45}
 #pvbar[hidden]{display:none}#pvbar span{flex:1 1 260px}#pvbar a{color:#f0c674;font-weight:600}#pvbar button{background:#d8a24a;color:#2a0b11;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
 </style>
-<section id="recensioni" style="padding:40px 0;background:#fff8ec"><div class="wrap" style="text-align:center;max-width:760px">
+<section id="recensioni" style="padding:40px 0;background:#fff8ec;color:#1d1416"><div class="wrap" style="text-align:center;max-width:760px">
 <h2 style="margin:0 0 8px">⭐ La tua recensione conta · Your review matters</h2>
 <p style="margin:0 0 18px;line-height:1.55">Hai letto la guida o usato un mio servizio? Lascia una recensione: aiuti altri pellegrini a scegliere e aiuti me a migliorare. Grazie di cuore!<br><small>Read the guide or used one of my services? Please leave a review. Thank you!</small></p>
 <p style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0">
