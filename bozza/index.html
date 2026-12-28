@@ -84,6 +84,7 @@ section{padding:52px 0}
 .me img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--o)}
 /* contatti */
 .ct{text-align:center;background:#fff;border-radius:28px;padding:30px 20px;box-shadow:0 10px 30px #0b14301a}
+.sect{display:inline-block;font:800 13px system-ui;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 12px}.s1{background:#d8a24a;color:#2a0a10}.s2{background:#0b1430;color:#fff}.s3{background:#2e8b57;color:#fff}.s4{background:#5e1824;color:#fff}.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}.soc a{display:flex;align-items:center;gap:10px;justify-content:center;min-height:54px;border-radius:16px;text-decoration:none;font:800 17px system-ui;color:#fff}
 /* barra acquisto */
 .buy{position:sticky;bottom:0;z-index:50;background:var(--n);color:#fff;border-top:3px solid var(--o);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;font-weight:600;font-size:16px}
 .buy a{background:var(--o);color:#2a0a10;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;white-space:nowrap}
@@ -132,7 +133,7 @@ footer a{color:#fff}
  </svg>
 </section>
 
-<section id="pellegrini"><div class="w">
+<section id="pellegrini"><div class="w"><div style="text-align:center"><span class="sect s1">⛪ Settore pellegrini</span></div>
  <div class="guide">
   <picture><source srcset="../covers/pellegrini-sm.webp" type="image/webp"><img src="../covers/pellegrini-sm.jpg" width="170" height="272" alt="Copertina della guida Pellegrini a Roma"></picture>
   <div>
@@ -140,7 +141,8 @@ footer a{color:#fff}
    <h2 style="margin-top:10px">Pellegrini a Roma</h2>
    <p style="margin:6px 0 0;font-style:italic;color:#e9ecf7">Non limitarti a visitarla: vivila da pellegrino.</p>
    <ul><li>Le quattro basiliche papali</li><li>Udienza e Angelus del Papa</li><li>Le chiese delle periferie</li><li>Consigli pratici, anche per chi cammina poco</li></ul>
-   <div class="btns"><a class="b b1" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida">📖 Acquista la guida</a><a class="b b2" href="https://amzn.eu/d/01eGlbS5">Amazon</a><a class="b b2" href="../google-play.html">Google Play</a></div>
+   <div class="btns"><a class="b b1" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida">📖 Acquista la guida</a><a class="b b2" href="https://amzn.eu/d/01eGlbS5">Amazon</a><a class="b b2" href="../google-play.html">Google Play</a><a class="b b2" href="https://payhip.com/BriceAtembina">Payhip</a></div>
+   <p style="margin:10px 0 0;font-size:16px;color:#cdd3ea">Anche su Apple Books, Kobo, Feltrinelli e IBS: <a href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida" style="color:#f3d9a4">tutti i negozi →</a></p>
   </div>
  </div>
  <div class="st" style="margin-top:44px"><h2>Per chi viene a Roma</h2><p>Tutto quello che serve, in un tocco.</p></div>
@@ -155,7 +157,7 @@ footer a{color:#fff}
 </div></section>
 
 <section class="vat"><div class="w">
- <div class="st"><h2>Oggi dal Vaticano</h2><p>Nomine, viaggi del Papa e celebrazioni, da fonti ufficiali. Si aggiorna da solo.</p></div>
+ <div style="text-align:center"><span class="sect" style="background:#d8a24a;color:#2a0a10">🕊️ Settore Vaticano</span></div><div class="st"><h2>Oggi dal Vaticano</h2><p>Nomine, viaggi del Papa e celebrazioni, da fonti ufficiali. Si aggiorna da solo.</p></div>
  <div class="news" id="nws">
   <a class="nw" href="../gruppo/"><small>✈️ Prossimo viaggio confermato</small><br>Croazia e Slovenia · 15–17 maggio 2027</a>
   <a class="nw" href="../gruppo/"><small>📰 Bollettino della Santa Sede</small><br>Le ultime notizie compariranno qui in automatico</a>
@@ -164,7 +166,7 @@ footer a{color:#fff}
 </div></section>
 
 <section id="libri"><div class="w">
- <div class="st"><h2>I miei libri</h2><p>Storie vere, fede e lavoro: scritti a Roma.</p></div>
+ <div style="text-align:center"><span class="sect s2">📚 Settore libri</span></div><div class="st"><h2>I miei libri</h2><p>Storie vere, fede e lavoro: scritti a Roma.</p></div>
  <div class="books">
   <a class="bk" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida"><picture><source srcset="../covers/pellegrini-sm.webp" type="image/webp"><img src="../covers/pellegrini-sm.jpg" alt="" loading="lazy"></picture><b>Pellegrini a Roma</b><span class="st2 ok">Disponibile</span></a>
   <a class="bk" href="../google-play.html#ambasciatore"><picture><source srcset="../covers/ambasciatore-sm.webp" type="image/webp"><img src="../covers/ambasciatore-sm.jpg" alt="" loading="lazy"></picture><b>L'Ambasciatore dimenticato</b><span class="st2 pre">Prenota · 2 apr 2027</span></a>
@@ -177,12 +179,21 @@ footer a{color:#fff}
 
 <section style="background:#fff"><div class="w me">
  <picture><source srcset="../covers/brice-sm.webp" type="image/webp"><img src="../covers/brice-sm.jpg" alt="Brice Atembina" loading="lazy"></picture>
- <div><h2 style="color:var(--n);font-size:clamp(26px,6vw,34px)">Chi sono</h2><p>Sono nato a Bruxelles e vivo a Roma dal 1986. Scrivo libri sulla Roma della fede, sulla storia della mia famiglia e sul lavoro. Ho fondato il Gruppo di Preghiera Con Il Santo Padre.</p><a class="b b3" href="../chi-sono.html">La mia storia</a></div>
+ <div><span class="sect s4">👤 Chi sono</span><h2 style="color:var(--n);font-size:clamp(26px,6vw,34px)">Brice Atembina</h2><p>Sono nato a Bruxelles e vivo a Roma dal 1986. Scrivo libri sulla Roma della fede, sulla storia della mia famiglia e sul lavoro. Ho fondato il Gruppo di Preghiera Con Il Santo Padre.</p><a class="b b3" href="../chi-sono.html">La mia storia</a></div>
 </div></section>
 
 <section id="contatti"><div class="w">
- <div class="ct"><h2 style="color:var(--n);font-size:clamp(26px,6vw,34px)">Scrivimi</h2><p>Per pellegrinaggi, presentazioni dei libri o collaborazioni. Ti rispondo di persona.</p>
- <div class="btns" style="justify-content:center"><a class="b b1" href="mailto:b.atembina@gmail.com">✉️ Scrivimi</a><a class="b b3" href="https://t.me/BriceAtembinaOfficial">Telegram</a></div></div>
+ <div class="ct"><span class="sect s3">✉️ Contatti e profili</span><h2 style="color:var(--n);font-size:clamp(26px,6vw,34px)">Scrivimi e seguimi</h2><p>Per pellegrinaggi, presentazioni dei libri o collaborazioni. Ti rispondo di persona.</p>
+ <div class="btns" style="justify-content:center"><a class="b b1" href="mailto:b.atembina@gmail.com">✉️ Scrivimi</a></div>
+ <div class="soc">
+  <a href="https://www.youtube.com/@briceatembina" style="background:#c4302b">▶ YouTube</a>
+  <a href="https://www.tiktok.com/@brice.atembina" style="background:#111">♪ TikTok</a>
+  <a href="https://t.me/BriceAtembinaOfficial" style="background:#229ed9">✈ Telegram</a>
+  <a href="https://whatsapp.com/channel/0029Vb9Jbv2K5cDFbaY8yW2A" style="background:#1fa855">💬 WhatsApp</a>
+  <a href="https://www.amazon.com/author/briceatembina" style="background:#232f3e">📚 Amazon</a>
+  <a href="https://payhip.com/BriceAtembina" style="background:#5c6ac4">🛒 Payhip</a>
+ </div>
+ <p style="margin:16px 0 0;font-size:16px">Gruppo di Preghiera: <a href="https://facebook.com/PreghieraPapa">Facebook</a> · <a href="https://instagram.com/gruppodipreghieraconsantopadre">Instagram</a> · <a href="https://x.com/preghierapapa">X</a> · <a href="https://t.me/GruppoPreghieraPapa">Telegram</a> · <a href="https://whatsapp.com/channel/0029Vb6spJU6BIEakArlAA2U">WhatsApp</a></p></div>
  <p class="note" style="margin-top:22px">Questa è solo una bozza da guardare: il sito vero non è cambiato. Dimmi cosa ti piace e cosa cambiare.</p>
 </div></section>
 </main>
