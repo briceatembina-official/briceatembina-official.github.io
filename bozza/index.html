@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bozza nuova grafica · Brice Atembina</title>
+<meta name="theme-color" content="#0b1430">
+<link rel="icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
+<style>
+:root{--n:#0b1430;--n2:#16244d;--o:#d8a24a;--o2:#f3d9a4;--c:#fff8ec;--t:#1d1416;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 19px/1.55 'Source Sans 3',system-ui,sans-serif;color:var(--t);background:var(--c);-webkit-text-size-adjust:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.15;margin:0}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+.pill{position:fixed;top:72px;right:10px;z-index:60;background:#c0392b;color:#fff;font:800 13px system-ui;padding:6px 14px;border-radius:999px;letter-spacing:.04em;box-shadow:0 4px 14px #0005}
+/* barra alta */
+.top{position:sticky;top:0;z-index:40;background:rgba(11,20,48,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #d8a24a33}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 18px Cinzel,serif;letter-spacing:.08em}
+.logo i{display:grid;place-items:center;width:38px;height:42px;border:2px solid var(--o);border-radius:19px 19px 8px 8px;color:var(--o);font-style:normal;font-size:15px}
+.lang{appearance:none;background:transparent;color:#fff;border:1px solid #fff5;border-radius:999px;padding:8px 14px;font:600 16px system-ui}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#24386e 0%,var(--n) 55%,#060b1c 100%);padding:46px 0 0;text-align:center}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff9,transparent),radial-gradient(1px 1px at 30% 60%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 25%,#fffb,transparent),radial-gradient(1px 1px at 85% 55%,#fff8,transparent),radial-gradient(1.2px 1.2px at 52% 12%,#fffa,transparent),radial-gradient(1px 1px at 92% 18%,#fff9,transparent);pointer-events:none}
+.hero .kick{color:var(--o2);font-weight:700;letter-spacing:.22em;font-size:14px;text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,8.5vw,64px);color:#fff;letter-spacing:.04em}
+.hero .sub{font-size:clamp(19px,4.6vw,24px);color:#e9ecf7;margin:14px auto 26px;max-width:640px;font-style:italic;font-family:Georgia,serif}
+.doors{display:grid;gap:12px;max-width:560px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+.door{display:flex;align-items:center;gap:14px;text-decoration:none;background:#ffffff14;border:2px solid #d8a24a88;border-radius:var(--r);padding:16px 18px;color:#fff;text-align:left;transition:transform .15s,background .15s}
+.door:active{transform:scale(.98);background:#ffffff22}
+.door .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--o);color:#2a0a10}
+.door b{display:block;font-size:21px}
+.door small{display:block;font-size:16px;color:#cdd3ea}
+.door .ar{margin-left:auto;font-size:26px;color:var(--o)}
+.door.main{background:var(--o);border-color:var(--o);color:#2a0a10}
+.door.main .ic{background:#2a0a10;color:var(--o)}
+.door.main small{color:#5b3a12}.door.main .ar{color:#2a0a10}
+.sky{display:block;width:100%;height:auto;margin-top:34px}
+/* sezioni */
+section{padding:52px 0}
+.st{text-align:center;margin:0 0 26px}
+.st h2{font-size:clamp(26px,6vw,38px);color:var(--n)}
+.st p{margin:8px auto 0;max-width:620px;color:#5a4a42}
+/* guida */
+.guide{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(160deg,var(--n),var(--n2));color:#fff;border-radius:28px;padding:26px;box-shadow:0 18px 44px #0b143040;border:2px solid #d8a24a66}
+.guide img{width:170px;height:auto;border-radius:10px;box-shadow:0 14px 34px #0009}
+.guide h2{color:var(--o);font-size:clamp(26px,6vw,36px)}
+.guide ul{list-style:none;padding:0;margin:14px 0}
+.guide li{padding-left:28px;position:relative;margin:6px 0}
+.guide li:before{content:"✓";position:absolute;left:0;color:var(--o);font-weight:800}
+.tag{display:inline-block;background:#ffffff1a;border:1px solid #d8a24a77;color:var(--o2);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;font:800 18px system-ui,sans-serif;text-decoration:none;border:2px solid var(--o)}
+.b1{background:var(--o);color:#2a0a10}
+.b2{background:transparent;color:#fff}
+.b3{background:var(--n);color:#fff;border-color:var(--n)}
+/* libri */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.bk{text-decoration:none;background:#fff;border-radius:18px;padding:12px;box-shadow:0 6px 20px #0b14301a;display:flex;flex-direction:column;gap:8px}
+.bk img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#eee}
+.bk b{font-size:17px;line-height:1.25}
+.st2{font-size:14px;font-weight:800;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.ok{background:#e3f6e6;color:#1f6b3d}.soon{background:#fff1d6;color:#8a5a00}.pre{background:#e7ecff;color:#24386e}
+/* pellegrini */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{display:flex;gap:14px;align-items:center;text-decoration:none;background:#fff;border:2px solid #ecdcbf;border-radius:18px;padding:16px}
+.tile .e{font-size:34px}
+.tile b{display:block;font-size:19px}
+.tile small{color:#6a5a52;font-size:16px}
+/* vaticano */
+.vat{background:linear-gradient(170deg,#0d1b3d,#16294f);color:#fff}
+.vat .st h2{color:var(--o)}.vat .st p{color:#d6dbef}
+.news{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.nw{background:#ffffff12;border:1px solid #ffffff22;border-radius:16px;padding:14px 16px;text-decoration:none;display:block}
+.nw small{color:var(--o2);font-weight:700}
+/* chi sono */
+.me{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.me img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--o)}
+/* contatti */
+.ct{text-align:center;background:#fff;border-radius:28px;padding:30px 20px;box-shadow:0 10px 30px #0b14301a}
+/* barra acquisto */
+.buy{position:sticky;bottom:0;z-index:50;background:var(--n);color:#fff;border-top:3px solid var(--o);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;font-weight:600;font-size:16px}
+.buy a{background:var(--o);color:#2a0a10;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;white-space:nowrap}
+footer{background:#060b1c;color:#aab3d1;text-align:center;padding:26px 18px 30px;font-size:16px}
+footer a{color:#fff}
+.note{max-width:720px;margin:0 auto 0;padding:14px 16px;border-radius:14px;background:#fff1d6;color:#6b4a00;font-size:16px;text-align:center}
+@media(max-width:640px){.buy{flex-wrap:nowrap;justify-content:space-between;text-align:left;font-size:15px}.buy .bt{line-height:1.25}.guide{grid-template-columns:1fr;text-align:center}.guide img{margin:0 auto;width:150px}.guide ul{display:inline-block;text-align:left}.btns{justify-content:center}.me{grid-template-columns:1fr;text-align:center}.me img{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="pill">BOZZA · NON PUBBLICA</div>
+
+<header class="top"><div class="w">
+ <a class="logo" href="#"><i>BA</i>BRICE ATEMBINA</a>
+ <select class="lang" aria-label="Lingua"><option>🇮🇹 IT</option><option>🇬🇧 EN</option><option>🇫🇷 FR</option><option>🇪🇸 ES</option><option>🇩🇪 DE</option><option>🇵🇹 PT</option><option>🇨🇩 LN</option></select>
+</div></header>
+
+<main>
+<section class="hero">
+ <div class="stars"></div>
+ <div class="w" style="position:relative;z-index:2">
+  <p class="kick">Autore · Roma</p>
+  <h1>Brice Atembina</h1>
+  <p class="sub">Benvenuto a Roma. Scegli da dove iniziare.</p>
+ </div>
+ <nav class="doors" aria-label="Scegli">
+  <a class="door main" href="#pellegrini"><span class="ic">⛪</span><span><b>Sono un pellegrino</b><small>Guida, notizie del Papa, consigli</small></span><span class="ar">›</span></a>
+  <a class="door" href="#libri"><span class="ic">📚</span><span><b>I miei libri</b><small>In 12 lingue, anche in preordine</small></span><span class="ar">›</span></a>
+  <a class="door" href="#contatti"><span class="ic">✉️</span><span><b>Contattami</b><small>Ti rispondo di persona</small></span><span class="ar">›</span></a>
+ </nav>
+ <svg class="sky" viewBox="0 0 1200 210" aria-hidden="true">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8a24a" stop-opacity=".35"/><stop offset="1" stop-color="#d8a24a" stop-opacity="0"/></linearGradient></defs>
+  <rect y="150" width="1200" height="60" fill="url(#g)"/>
+  <g fill="#050914" stroke="#d8a24a" stroke-width="1.6">
+   <path d="M0 196h1200v14H0z"/>
+   <path d="M60 196v-40h150v40M90 156v-12h90v12"/>
+   <path d="M990 196v-46h150v46M1010 150v-14h110v14"/>
+   <path d="M430 196v-34h340v34"/>
+   <path d="M470 162v-18h260v18"/>
+   <path d="M500 144c0-70 45-108 100-108s100 38 100 108z"/>
+   <path d="M584 36v-14h32v14"/>
+   <path d="M600 22V6M592 12h16"/>
+  </g>
+  <g stroke="#d8a24a" stroke-width="1" opacity=".7"><path d="M440 196v-30M460 196v-30M480 196v-30M500 196v-30M520 196v-30M540 196v-30M560 196v-30M580 196v-30M620 196v-30M640 196v-30M660 196v-30M680 196v-30M700 196v-30M720 196v-30M740 196v-30M760 196v-30"/></g>
+ </svg>
+</section>
+
+<section id="pellegrini"><div class="w">
+ <div class="guide">
+  <picture><source srcset="../covers/pellegrini-sm.webp" type="image/webp"><img src="../covers/pellegrini-sm.jpg" width="170" height="272" alt="Copertina della guida Pellegrini a Roma"></picture>
+  <div>
+   <span class="tag">📚 Libro ed ebook · 12 lingue</span>
+   <h2 style="margin-top:10px">Pellegrini a Roma</h2>
+   <p style="margin:6px 0 0;font-style:italic;color:#e9ecf7">Non limitarti a visitarla: vivila da pellegrino.</p>
+   <ul><li>Le quattro basiliche papali</li><li>Udienza e Angelus del Papa</li><li>Le chiese delle periferie</li><li>Consigli pratici, anche per chi cammina poco</li></ul>
+   <div class="btns"><a class="b b1" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida">📖 Acquista la guida</a><a class="b b2" href="https://amzn.eu/d/01eGlbS5">Amazon</a><a class="b b2" href="../google-play.html">Google Play</a></div>
+  </div>
+ </div>
+ <div class="st" style="margin-top:44px"><h2>Per chi viene a Roma</h2><p>Tutto quello che serve, in un tocco.</p></div>
+ <div class="tiles">
+  <a class="tile" href="../come-vivere-roma-da-pellegrino.html"><span class="e">🧳</span><span><b>Vacanze a Roma</b><small>Come vivere Roma da pellegrino</small></span></a>
+  <a class="tile" href="../chiese-periferie-roma.html"><span class="e">⛪</span><span><b>Chiese delle periferie</b><small>La Roma che nessuno racconta</small></span></a>
+  <a class="tile" href="../roma-pellegrini-anziani.html"><span class="e">♿</span><span><b>Anziani e carrozzina</b><small>Roma senza fatica</small></span></a>
+  <a class="tile" href="../prenota-a-roma.html"><span class="e">🎟️</span><span><b>Prenota a Roma</b><small>Musei, bagagli, tour</small></span></a>
+  <a class="tile" href="../index.html#quiz"><span class="e">🧭</span><span><b>Quiz del pellegrino</b><small>6 domande, un minuto</small></span></a>
+  <a class="tile" href="../gruppo/"><span class="e">📲</span><span><b>App del Gruppo</b><small>Podcast e notizie dal Vaticano</small></span></a>
+ </div>
+</div></section>
+
+<section class="vat"><div class="w">
+ <div class="st"><h2>Oggi dal Vaticano</h2><p>Nomine, viaggi del Papa e celebrazioni, da fonti ufficiali. Si aggiorna da solo.</p></div>
+ <div class="news" id="nws">
+  <a class="nw" href="../gruppo/"><small>✈️ Prossimo viaggio confermato</small><br>Croazia e Slovenia · 15–17 maggio 2027</a>
+  <a class="nw" href="../gruppo/"><small>📰 Bollettino della Santa Sede</small><br>Le ultime notizie compariranno qui in automatico</a>
+ </div>
+ <div class="btns" style="justify-content:center;margin-top:18px"><a class="b b1" href="../gruppo/">Apri l'app del Gruppo</a></div>
+</div></section>
+
+<section id="libri"><div class="w">
+ <div class="st"><h2>I miei libri</h2><p>Storie vere, fede e lavoro: scritti a Roma.</p></div>
+ <div class="books">
+  <a class="bk" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida"><picture><source srcset="../covers/pellegrini-sm.webp" type="image/webp"><img src="../covers/pellegrini-sm.jpg" alt="" loading="lazy"></picture><b>Pellegrini a Roma</b><span class="st2 ok">Disponibile</span></a>
+  <a class="bk" href="../google-play.html#ambasciatore"><picture><source srcset="../covers/ambasciatore-sm.webp" type="image/webp"><img src="../covers/ambasciatore-sm.jpg" alt="" loading="lazy"></picture><b>L'Ambasciatore dimenticato</b><span class="st2 pre">Prenota · 2 apr 2027</span></a>
+  <a class="bk" href="../libri.html"><picture><source srcset="../covers/centauro-sm.webp" type="image/webp"><img src="../covers/centauro-sm.jpg" alt="" loading="lazy"></picture><b>Il Centauro</b><span class="st2 soon">18 gen 2027</span></a>
+  <a class="bk" href="../libri.html"><picture><source srcset="../covers/fidati-sm.webp" type="image/webp"><img src="../covers/fidati-sm.jpg" alt="" loading="lazy"></picture><b>Fidati di te stesso</b><span class="st2 soon">1 mar 2027</span></a>
+  <a class="bk" href="../libri.html"><picture><source srcset="../covers/dadove-sm.webp" type="image/webp"><img src="../covers/dadove-sm.jpg" alt="" loading="lazy"></picture><b>Da dove vieni davvero?</b><span class="st2 soon">20 giu 2027</span></a>
+  <a class="bk" href="https://books.apple.com/it/book/angel-in-life-devil-in-bed/id6837835478"><picture><source srcset="../covers/angel-sm.webp" type="image/webp"><img src="../covers/angel-sm.jpg" alt="" loading="lazy"></picture><b>Angel in Life, Devil in Bed</b><span class="st2 ok">Disponibile</span></a>
+ </div>
+</div></section>
+
+<section style="background:#fff"><div class="w me">
+ <picture><source srcset="../covers/brice-sm.webp" type="image/webp"><img src="../covers/brice-sm.jpg" alt="Brice Atembina" loading="lazy"></picture>
+ <div><h2 style="color:var(--n);font-size:clamp(26px,6vw,34px)">Chi sono</h2><p>Sono nato a Bruxelles e vivo a Roma dal 1986. Scrivo libri sulla Roma della fede, sulla storia della mia famiglia e sul lavoro. Ho fondato il Gruppo di Preghiera Con Il Santo Padre.</p><a class="b b3" href="../chi-sono.html">La mia storia</a></div>
+</div></section>
+
+<section id="contatti"><div class="w">
+ <div class="ct"><h2 style="color:var(--n);font-size:clamp(26px,6vw,34px)">Scrivimi</h2><p>Per pellegrinaggi, presentazioni dei libri o collaborazioni. Ti rispondo di persona.</p>
+ <div class="btns" style="justify-content:center"><a class="b b1" href="mailto:b.atembina@gmail.com">✉️ Scrivimi</a><a class="b b3" href="https://t.me/BriceAtembinaOfficial">Telegram</a></div></div>
+ <p class="note" style="margin-top:22px">Questa è solo una bozza da guardare: il sito vero non è cambiato. Dimmi cosa ti piace e cosa cambiare.</p>
+</div></section>
+</main>
+
+<div class="buy"><span class="bt">🧭 Vuoi una guida sicura senza spendere troppo?</span><a href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida">📖 Compra la guida</a></div>
+<footer>© Brice Atembina · Roma · Gruppo di Preghiera: iniziativa non ufficiale</footer>
+</body>
+</html>
