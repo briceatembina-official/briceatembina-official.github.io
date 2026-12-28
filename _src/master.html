@@ -432,6 +432,59 @@ html[data-season=natale] .hero::before,html[data-season=avvento] .hero::before{c
 <div class="offb" id="offb" role="status" hidden></div>
 <a class="bdbar" id="bdbar" href="#chi" hidden></a>
 <section id="sapevi" class="sap"><div class="wrap"><div class="sapc"><div><h3 id="sapH"></h3><p id="sapT"></p><small id="sapS"></small><p class="sapg" id="sapG"></p></div><div class="sapbt"><a class="btn" id="sapL" href="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida" target="_blank" rel="noopener"></a><button class="btn sec" id="sapB" type="button"></button></div></div></div></section>
+<section id="quiz" aria-labelledby="qzH"><style>#quiz{padding:40px 16px;background:linear-gradient(170deg,#0d1b3d,#16294f);color:#fff4e0}#quiz .qw{max-width:720px;margin:0 auto;text-align:center}#quiz h2{color:#d8a24a;margin:0 0 6px;font-size:clamp(1.5em,4.5vw,2.1em)}#quiz .qs{margin:0 0 18px;opacity:.9}#quiz .qc{background:#fff;color:#1d1416;border-radius:20px;padding:22px 18px;box-shadow:0 12px 34px rgba(0,0,0,.35);text-align:left}#quiz .qn{font-size:.9em;color:#5e1824;font-weight:700;margin:0 0 6px}#quiz .qq{font-size:1.25em;font-weight:700;margin:0 0 14px;line-height:1.3}#quiz .qo{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:14px;border:2px solid #e5d3b3;background:#fffaf2;font:600 1.05em system-ui,sans-serif;color:#1d1416;cursor:pointer}#quiz .qo.ok{background:#e3f6e6;border-color:#2e8b57}#quiz .qo.no{background:#fbe4e4;border-color:#c0392b}#quiz .qx{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#f6efe2;font-size:1em;line-height:1.45}#quiz .qb{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#quiz .qb a,#quiz .qb button{flex:1 1 auto;min-height:48px;border-radius:999px;font:700 1em system-ui,sans-serif;padding:0 18px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}#quiz .q1{background:#d8a24a;color:#2a0a10!important}#quiz .q2{background:#0d1b3d;color:#fff!important}#quiz .qbar{height:6px;background:#e5d3b3;border-radius:6px;overflow:hidden;margin:0 0 14px}#quiz .qbar i{display:block;height:100%;background:#d8a24a;transition:width .3s}#quiz .qzr{font-size:2.4em;margin:0}</style>
+<div class="qw"><h2 id="qzH">🧭 Quiz del pellegrino</h2><p class="qs" id="qzS">Quanto conosci la Roma della fede? 6 domande, un minuto.</p><div class="qc" id="qzC" aria-live="polite"></div></div>
+<script>
+(function(){
+var D={
+it:{h:"🧭 Quiz del pellegrino",s:"Quanto conosci la Roma della fede? 6 domande, un minuto.",n:"Domanda",of:"di",nx:"Avanti →",res:"Risultato",again:"↻ Rifai il quiz",buy:"📖 Scopri la guida",sh:"📤 Sfida un amico",
+r:["Ottimo inizio! La guida ti aiuterà a scoprire il resto.","Bravo! Sei sulla buona strada per vivere Roma da pellegrino.","Complimenti, sei un vero pellegrino! Nella guida trovi ancora tanti segreti."],shT:"Ho fatto il Quiz del pellegrino su Roma: prova anche tu!",
+q:[["Quante sono le basiliche papali maggiori di Roma?",["3","4","7"],1,"Sono quattro: San Pietro, San Giovanni in Laterano, Santa Maria Maggiore e San Paolo fuori le Mura."],
+["Qual è la cattedrale del Papa, come vescovo di Roma?",["San Pietro","San Giovanni in Laterano","Santa Maria Maggiore"],1,"È San Giovanni in Laterano, «madre e capo di tutte le chiese di Roma e del mondo»."],
+["In quale giorno si tiene di solito l'udienza generale del Papa?",["Lunedì","Mercoledì","Sabato"],1,"Di solito il mercoledì mattina. I biglietti sono gratuiti."],
+["A che ora il Papa recita l'Angelus la domenica?",["Alle 10","A mezzogiorno","Alle 18"],1,"A mezzogiorno, dalla finestra del Palazzo Apostolico su Piazza San Pietro."],
+["Chi ha reso famoso il Giro delle Sette Chiese?",["San Filippo Neri","San Francesco","Sant'Ignazio"],0,"San Filippo Neri, nel Cinquecento, con i suoi amici e tanti romani."],
+["Come bisogna vestirsi per entrare in una basilica?",["Come si vuole","Spalle e ginocchia coperte","Solo in abito scuro"],1,"Spalle e ginocchia coperte: è la regola in tutte le basiliche."]]},
+en:{h:"🧭 Pilgrim's quiz",s:"How well do you know Rome of faith? 6 questions, one minute.",n:"Question",of:"of",nx:"Next →",res:"Your score",again:"↻ Try again",buy:"📖 Discover the guide",sh:"📤 Challenge a friend",
+r:["A good start! The guide will help you discover the rest.","Well done! You're on your way to living Rome as a pilgrim.","Congratulations, you're a true pilgrim! The guide still holds many secrets."],shT:"I took the Pilgrim's quiz on Rome: try it too!",
+q:[["How many major papal basilicas are there in Rome?",["3","4","7"],1,"Four: St Peter's, St John Lateran, St Mary Major and St Paul Outside the Walls."],
+["Which is the Pope's cathedral, as Bishop of Rome?",["St Peter's","St John Lateran","St Mary Major"],1,"St John Lateran, \u201cmother and head of all churches of Rome and the world\u201d."],
+["On which day is the Pope's general audience usually held?",["Monday","Wednesday","Saturday"],1,"Usually on Wednesday morning. Tickets are free."],
+["At what time does the Pope pray the Angelus on Sundays?",["10 am","Noon","6 pm"],1,"At noon, from the window of the Apostolic Palace over St Peter's Square."],
+["Who made the Seven Churches walk famous?",["St Philip Neri","St Francis","St Ignatius"],0,"St Philip Neri, in the 16th century, with his friends and many Romans."],
+["How should you dress to enter a basilica?",["Any way you like","Shoulders and knees covered","Only in dark clothes"],1,"Shoulders and knees covered: it is the rule in all basilicas."]]},
+fr:{h:"🧭 Quiz du pèlerin",s:"Connaissez-vous la Rome de la foi ? 6 questions, une minute.",n:"Question",of:"sur",nx:"Suivant →",res:"Résultat",again:"↻ Recommencer",buy:"📖 Découvrir le guide",sh:"📤 Défier un ami",
+r:["Bon début ! Le guide vous aidera à découvrir le reste.","Bravo ! Vous êtes sur la bonne voie pour vivre Rome en pèlerin.","Félicitations, vous êtes un vrai pèlerin ! Le guide garde encore bien des secrets."],shT:"J'ai fait le Quiz du pèlerin sur Rome : essayez aussi !",
+q:[["Combien y a-t-il de basiliques papales majeures à Rome ?",["3","4","7"],1,"Quatre : Saint-Pierre, Saint-Jean-de-Latran, Sainte-Marie-Majeure et Saint-Paul-hors-les-Murs."],
+["Quelle est la cathédrale du Pape, évêque de Rome ?",["Saint-Pierre","Saint-Jean-de-Latran","Sainte-Marie-Majeure"],1,"Saint-Jean-de-Latran, « mère et tête de toutes les églises de Rome et du monde »."],
+["Quel jour a lieu d'habitude l'audience générale du Pape ?",["Lundi","Mercredi","Samedi"],1,"D'habitude le mercredi matin. Les billets sont gratuits."],
+["À quelle heure le Pape récite-t-il l'Angélus le dimanche ?",["10 h","Midi","18 h"],1,"À midi, depuis la fenêtre du Palais apostolique sur la place Saint-Pierre."],
+["Qui a rendu célèbre le Tour des Sept Églises ?",["Saint Philippe Néri","Saint François","Saint Ignace"],0,"Saint Philippe Néri, au XVIe siècle, avec ses amis et de nombreux Romains."],
+["Comment s'habiller pour entrer dans une basilique ?",["Comme on veut","Épaules et genoux couverts","Seulement en sombre"],1,"Épaules et genoux couverts : c'est la règle dans toutes les basiliques."]]},
+es:{h:"🧭 Quiz del peregrino",s:"¿Cuánto conoces la Roma de la fe? 6 preguntas, un minuto.",n:"Pregunta",of:"de",nx:"Siguiente →",res:"Resultado",again:"↻ Repetir",buy:"📖 Descubre la guía",sh:"📤 Reta a un amigo",
+r:["¡Buen comienzo! La guía te ayudará a descubrir el resto.","¡Muy bien! Vas camino de vivir Roma como peregrino.","¡Enhorabuena, eres un verdadero peregrino! La guía aún guarda muchos secretos."],shT:"He hecho el Quiz del peregrino sobre Roma: ¡pruébalo tú también!",
+q:[["¿Cuántas basílicas papales mayores hay en Roma?",["3","4","7"],1,"Cuatro: San Pedro, San Juan de Letrán, Santa María la Mayor y San Pablo Extramuros."],
+["¿Cuál es la catedral del Papa, como obispo de Roma?",["San Pedro","San Juan de Letrán","Santa María la Mayor"],1,"San Juan de Letrán, «madre y cabeza de todas las iglesias de Roma y del mundo»."],
+["¿Qué día suele celebrarse la audiencia general del Papa?",["Lunes","Miércoles","Sábado"],1,"Normalmente el miércoles por la mañana. Las entradas son gratuitas."],
+["¿A qué hora reza el Papa el Ángelus los domingos?",["A las 10","A mediodía","A las 18"],1,"A mediodía, desde la ventana del Palacio Apostólico sobre la Plaza de San Pedro."],
+["¿Quién hizo famoso el Recorrido de las Siete Iglesias?",["San Felipe Neri","San Francisco","San Ignacio"],0,"San Felipe Neri, en el siglo XVI, con sus amigos y muchos romanos."],
+["¿Cómo hay que vestirse para entrar en una basílica?",["Como se quiera","Hombros y rodillas cubiertos","Solo de oscuro"],1,"Hombros y rodillas cubiertos: es la norma en todas las basílicas."]]}};
+var BUY="https://sites.google.com/view/gruppodipreghierasantopadre/acquista-la-tua-guida",i=0,sc=0,lg="",C=document.getElementById("qzC");
+function L(){var l=(document.documentElement.lang||"it").slice(0,2);return D[l]?l:"en"}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(){var d=D[lg];C.innerHTML="";
+ if(i>=d.q.length){var k=sc<=2?0:sc<=4?1:2;C.style.textAlign="center";C.appendChild(el("p","qzr",["🙂","👏","🏆"][k]));C.appendChild(el("p","qq",d.res+": "+sc+"/"+d.q.length));C.appendChild(el("p",null,d.r[k]));
+  var b=el("div","qb"),a=el("a","q1",d.buy);a.href=BUY;a.target="_blank";a.rel="noopener";b.appendChild(a);
+  var s=el("button","q2",d.sh);s.type="button";s.onclick=function(){var u=location.href.split("#")[0]+"#quiz",t=d.shT+" "+sc+"/"+d.q.length;if(navigator.share)navigator.share({title:d.h,text:t,url:u}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+u),"_blank")};b.appendChild(s);
+  var r=el("button","q2",d.again);r.type="button";r.onclick=function(){i=0;sc=0;show()};b.appendChild(r);C.appendChild(b);return}
+ C.style.textAlign="left";var q=d.q[i];var bar=el("div","qbar"),bi=el("i");bi.style.width=(i/d.q.length*100)+"%";bar.appendChild(bi);C.appendChild(bar);
+ C.appendChild(el("p","qn",d.n+" "+(i+1)+" "+d.of+" "+d.q.length));C.appendChild(el("p","qq",q[0]));
+ var done=false,bs=[];q[1].forEach(function(o,j){var b=el("button","qo",o);b.type="button";b.onclick=function(){if(done)return;done=true;if(j===q[2])sc++;b.classList.add(j===q[2]?"ok":"no");bs[q[2]].classList.add("ok");
+  C.appendChild(el("p","qx",(j===q[2]?"✅ ":"ℹ️ ")+q[3]));var w=el("div","qb"),n=el("button","q1",d.nx);n.type="button";n.onclick=function(){i++;show()};w.appendChild(n);C.appendChild(w);n.focus()};bs.push(b);C.appendChild(b)})}
+function draw(){var l=L();if(l===lg)return;lg=l;var d=D[l];document.getElementById("qzH").textContent=d.h;document.getElementById("qzS").textContent=d.s;show()}
+draw();try{new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+})();
+</script></section>
 <section id="lavori">
   <div class="wrap">
     <h2 data-t="lvH">I miei lavori</h2>
