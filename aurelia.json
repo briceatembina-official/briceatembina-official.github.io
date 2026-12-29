@@ -3,6 +3,28 @@
  "risposte": [
   {
    "k": [
+    "racconta",
+    "raccontare",
+    "esperienza",
+    "storia",
+    "testimonianza",
+    "podcast",
+    "share my story",
+    "testimony",
+    "my experience",
+    "raconter",
+    "témoignage",
+    "mon histoire",
+    "expérience"
+   ],
+   "a": {
+    "it": "Che bello! Puoi raccontarci la tua esperienza a Roma a voce o per iscritto: Brice ascolta ogni storia e le più belle vanno nel podcast su YouTube. <a href='racconta-la-tua-esperienza.html'>Racconta la tua esperienza</a>.",
+    "en": "Wonderful! You can share your Rome experience by voice or in writing: Brice listens to every story and the best ones are told on the YouTube podcast. <a href='racconta-la-tua-esperienza-en.html'>Share your experience</a>.",
+    "fr": "Merveilleux ! Vous pouvez raconter votre expérience à Rome à l'oral ou par écrit : Brice écoute chaque histoire et les plus belles passent dans le podcast sur YouTube. <a href='racconta-la-tua-esperienza-fr.html'>Racontez votre expérience</a>."
+   }
+  },
+  {
+   "k": [
     "pasqua",
     "easter",
     "pascua",
