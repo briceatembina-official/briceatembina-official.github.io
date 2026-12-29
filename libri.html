@@ -722,7 +722,7 @@ document.getElementById("nlf").addEventListener("submit",function(e){e.preventDe
 #anteprima:target~.bell,#anteprima:target~.bellp{display:none}
 </style>
 <button class="bell" id="bell" aria-expanded="false" aria-controls="bellp" aria-label="Notifiche">🔔</button>
-<div class="bellp" id="bellp" hidden><b data-t="bT">Ricevi le notifiche</b><p data-t="bD">Nuovi libri, uscite, notizie dal Papa e dal Gruppo: iscriviti a un canale e ricevi un avviso sul telefono.</p><a href="https://whatsapp.com/channel/0029Vb9Jbv2K5cDFbaY8yW2A">WhatsApp</a><a href="https://t.me/BriceAtembinaOfficial">Telegram</a></div>
+<div class="bellp" id="bellp" hidden><b data-t="bT">Ricevi le notifiche</b><p data-t="bD">Nuovi libri, uscite, notizie dal Papa e dal Gruppo: iscriviti a un canale e ricevi un avviso sul telefono.</p><a href="https://whatsapp.com/channel/0029Vb9Jbv2K5cDFbaY8yW2A">WhatsApp</a><a href="https://t.me/BriceAtembinaOfficial">Telegram</a><a href="gruppo/?notif=1#ntc">🔔 Push</a></div>
 
 <style>
 .mus{position:fixed;left:16px;bottom:16px;z-index:40;min-height:48px;padding:0 16px 0 12px;border-radius:999px;border:1px solid #ffffff44;background:#1a0609d9;color:#fff;font:700 14px "Source Sans 3",sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 10px 28px #0005}
@@ -984,7 +984,7 @@ if(R&&'IntersectionObserver' in window){document.documentElement.classList.add('
 const AP={"ios": {"it": "Su iPhone: tocca Condividi ⬆︎ in Safari, poi «Aggiungi alla schermata Home».", "en": "On iPhone: tap Share ⬆︎ in Safari, then «Add to Home Screen».", "fr": "Sur iPhone : touchez Partager ⬆︎ dans Safari, puis «Sur l'écran d'accueil».", "es": "En iPhone: toca Compartir ⬆︎ en Safari y luego «Añadir a pantalla de inicio».", "de": "Auf dem iPhone: In Safari auf Teilen ⬆︎ tippen, dann «Zum Home-Bildschirm».", "pt": "No iPhone: toque em Partilhar ⬆︎ no Safari e depois «Adicionar ao ecrã principal»."}, "and": {"it": "Su Android: apri il menu ⋮ del browser e scegli «Installa app» o «Aggiungi a schermata Home».", "en": "On Android: open the browser menu ⋮ and choose «Install app» or «Add to Home screen».", "fr": "Sur Android : ouvrez le menu ⋮ du navigateur et choisissez «Installer l'application» ou «Ajouter à l'écran d'accueil».", "es": "En Android: abre el menú ⋮ del navegador y elige «Instalar app» o «Añadir a pantalla de inicio».", "de": "Auf Android: Browsermenü ⋮ öffnen und «App installieren» oder «Zum Startbildschirm hinzufügen» wählen.", "pt": "No Android: abra o menu ⋮ do navegador e escolha «Instalar app» ou «Adicionar ao ecrã principal»."}};
 {const top=(()=>{try{return window.top===window}catch(_){return false}})(),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  const box=document.getElementById('appb'),btn=document.getElementById('apBtn'),how=document.getElementById('apHow');let ev=null;
- if(top&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+ if(top&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}
  if(top&&!sa)box.classList.add('show');
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
  btn.addEventListener('click',async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(_){}ev=null;return}
@@ -1199,6 +1199,19 @@ try{new QRCode(document.getElementById('qr'),{text:"https://sites.google.com/vie
   const url=k.toDataURL('image/jpeg',.9);document.getElementById('ximg').src=url;document.getElementById('xdl').href=url;document.getElementById('xout').hidden=false;k.toBlob(b=>{window._xb=b},'image/jpeg',.9);document.getElementById('xout').scrollIntoView({behavior:'smooth',block:'center'})};
  document.getElementById('xshb').onclick=async()=>{const b=window._xb;if(b&&navigator.canShare){const f=new File([b],'Auguri-da-Roma.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:U('c1'),text:QRU});return}catch(e){if(e.name==='AbortError')return}}}document.getElementById('xdl').click()};
 })();
+</script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;var had=!!navigator.serviceWorker.controller,shown=false;
+var M={it:["✨ L'app è stata aggiornata: c'è una nuova versione.","Aggiorna ora"],en:["✨ A new version of the app is available.","Update now"],fr:["✨ Une nouvelle version de l'app est disponible.","Mettre à jour"],es:["✨ Hay una nueva versión de la app.","Actualizar"],de:["✨ Eine neue Version der App ist verfügbar.","Jetzt aktualisieren"],pt:["✨ Há uma nova versão da app.","Atualizar"],pl:["✨ Dostępna jest nowa wersja aplikacji.","Aktualizuj"],ln:["✨ Application ya sika ezali.","Bongisa sikoyo"]};
+function bar(){if(shown)return;shown=true;if(document.hidden){location.reload();return}
+var l=(document.documentElement.lang||"it").slice(0,2),t=M[l]||M.en,d=document.createElement("div");d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:10px;right:10px;top:10px;z-index:9999;max-width:620px;margin:0 auto;background:#10213a;color:#fff;border:2px solid #d8a24a;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.4)";
+var s=document.createElement("span");s.textContent=t[0];var b=document.createElement("button");b.textContent=t[1];
+b.style.cssText="background:#d8a24a;color:#10213a;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer";b.onclick=function(){location.reload()};
+d.appendChild(s);d.appendChild(b);document.body.appendChild(d);
+document.addEventListener("visibilitychange",function(){if(document.hidden)location.reload()},{once:true})}
+navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}bar()});
+navigator.serviceWorker.getRegistration("./").then(function(r){if(!r)return;function up(){r.update().catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)up()});setInterval(up,36e5);up()}).catch(function(){})})();
 </script>
 </body>
 </html>

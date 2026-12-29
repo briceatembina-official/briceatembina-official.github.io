@@ -945,7 +945,7 @@ window.pnApply=function(){var img="https://briceatembina-official.github.io/grup
 (function(){var APP="https://briceatembina-official.github.io/gruppo/",inFrame=window.top!==window.self,dp=null;
  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
  if(!standalone)$("ap_b").hidden=false;
- if(!inFrame&&"serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})}catch(e){}}
+ if(!inFrame&&"serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).catch(function(){})}catch(e){}}
  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("ap_go").hidden=false});
  window.addEventListener("appinstalled",function(){$("ap_b").hidden=true;$("apm").hidden=true});
  function open(){$("apm").hidden=false}
@@ -1200,5 +1200,18 @@ apply(cur);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=http]");if(a)a.target="_blank"},true);
 
 })();
+</script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:")return;var had=!!navigator.serviceWorker.controller,shown=false;
+var M={it:["✨ L'app è stata aggiornata: c'è una nuova versione.","Aggiorna ora"],en:["✨ A new version of the app is available.","Update now"],fr:["✨ Une nouvelle version de l'app est disponible.","Mettre à jour"],es:["✨ Hay una nueva versión de la app.","Actualizar"],de:["✨ Eine neue Version der App ist verfügbar.","Jetzt aktualisieren"],pt:["✨ Há uma nova versão da app.","Atualizar"],pl:["✨ Dostępna jest nowa wersja aplikacji.","Aktualizuj"],ln:["✨ Application ya sika ezali.","Bongisa sikoyo"]};
+function bar(){if(shown)return;shown=true;if(document.hidden){location.reload();return}
+var l=(document.documentElement.lang||"it").slice(0,2),t=M[l]||M.en,d=document.createElement("div");d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:10px;right:10px;top:10px;z-index:9999;max-width:620px;margin:0 auto;background:#10213a;color:#fff;border:2px solid #d8a24a;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.4)";
+var s=document.createElement("span");s.textContent=t[0];var b=document.createElement("button");b.textContent=t[1];
+b.style.cssText="background:#d8a24a;color:#10213a;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer";b.onclick=function(){location.reload()};
+d.appendChild(s);d.appendChild(b);document.body.appendChild(d);
+document.addEventListener("visibilitychange",function(){if(document.hidden)location.reload()},{once:true})}
+navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had){had=true;return}bar()});
+navigator.serviceWorker.getRegistration("/gruppo/").then(function(r){if(!r)return;function up(){r.update().catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)up()});setInterval(up,36e5);up()}).catch(function(){})})();
 </script>
 </body></html>
