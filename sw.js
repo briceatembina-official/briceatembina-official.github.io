@@ -1,5 +1,5 @@
 /* Brice Atembina – app offline */
-const V='ba-v29',FV='ba-fonts-v1';
+const V='ba-v30',FV='ba-fonts-v1';
 const CORE=['./','index.html','libri.html','pellegrini.html','servizi.html','chi-sono.html','aurelia.json','notizie.json','privacy.html','mappa.html','qr.html','robots.txt','app/manifest.webmanifest','covers/brice-sm.jpg','covers/pellegrini-sm.jpg','covers/centauro-sm.jpg','covers/fidati-sm.jpg','covers/ambasciatore-sm.jpg','covers/dadove-sm.jpg','covers/angel-sm.jpg','covers/guida-dal-vivo-sm.jpg','app/icon-192.png','app/icon-512.png','app/icon-maskable-512.png','app/apple-touch-icon.png'];
 const EXTRA=['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];const TV='ba-tiles-v1';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(EXTRA.map(u=>fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{})))) ).then(()=>self.skipWaiting()))});
