@@ -328,7 +328,7 @@ pt:['🎆 Contagem regressiva para 2027, de Roma','dias','h','min','s','Comece o
 pl:['🎆 Odliczanie do 2027, z Rzymu','dni','godz.','min','sek','Zacznij nowy rok od marzenia: Rzym. Twój przewodnik pielgrzyma czeka.','🎉 Szczęśliwego Nowego Roku 2027 z Rzymu!','Niech to będzie rok Twojej pielgrzymki do Rzymu. Wielkanoc 2027 to 28 marca.','📖 Poznaj przewodnik'],
 ln:['🎆 Tozali kotánga mikolo tii 2027, uta na Roma','mikolo','ngonga','min','sek','Bandá mobu ya sika na ndoto: Roma.','🎉 Bonana malamu 2027 uta na Roma!','Tika ezala mobu ya mobembo na yo ya losambo na Roma.','📖 Tala buku']};
 var el=document.getElementById('ny27');if(!el)return;
-function lg(){var l=(document.documentElement.lang||'it').slice(0,2);return T[l]?l:'en'}
+function lg(){var l=((typeof curL!=='undefined'&&curL)||document.documentElement.lang||'it').slice(0,2);return T[l]?l:'en'}
 function tick(){var now=Date.now();if(now>=END){el.hidden=true;return}el.hidden=false;var t=T[lg()],c=document.getElementById('nyC');
 document.getElementById('nyB').textContent=t[8];
 if(now<NY){var d=NY-now,v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
