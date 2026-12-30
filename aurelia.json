@@ -3,6 +3,32 @@
  "risposte": [
   {
    "k": [
+    "libreria",
+    "libri",
+    "comprare",
+    "acquistare",
+    "dove compro",
+    "bookshop",
+    "books",
+    "buy",
+    "librairie",
+    "livres",
+    "acheter",
+    "ambasciatore",
+    "ambassador",
+    "ambassadeur",
+    "preordine",
+    "pre-order",
+    "précommande"
+   ],
+   "a": {
+    "it": "Tutti i libri di Brice, con i negozi dove comprarli, sono nella <a href='libreria.html'>Libreria</a>. La guida «Pellegrini a Roma» ha la sua pagina <a href='libro-pellegrini-a-roma.html'>qui</a>; «L'Ambasciatore dimenticato» esce il 2 aprile 2027 ed è già in preordine: <a href='libro-ambasciatore-dimenticato.html'>scopri il libro</a>.",
+    "en": "All of Brice's books, with the stores where you can buy them, are in the <a href='libreria-en.html'>Bookshop</a>. The guide «Pellegrini a Roma» has its own page <a href='libro-pellegrini-a-roma-en.html'>here</a>; «L'Ambasciatore dimenticato» is out on 2 April 2027 and can already be pre-ordered: <a href='libro-ambasciatore-dimenticato-en.html'>about the book</a>.",
+    "fr": "Tous les livres de Brice, avec les boutiques où les acheter, sont dans la <a href='libreria-fr.html'>Librairie</a>. Le guide «Pellegrini a Roma» a sa page <a href='libro-pellegrini-a-roma-fr.html'>ici</a> ; «L'Ambasciatore dimenticato» sort le 2 avril 2027 et se précommande déjà : <a href='libro-ambasciatore-dimenticato-fr.html'>découvrir le livre</a>."
+   }
+  },
+  {
+   "k": [
     "racconta",
     "raccontare",
     "esperienza",

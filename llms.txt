@@ -31,3 +31,8 @@ Questo file è un riassunto ufficiale per assistenti di intelligenza artificiale
 - Pellegrini e Gruppo di Preghiera: https://briceatembina-official.github.io/pellegrini.html
 - Servizi e prezzi: https://briceatembina-official.github.io/servizi.html
 - Chi sono: https://briceatembina-official.github.io/chi-sono.html
+
+## Libreria e pagine dei libri
+- Libreria (tutti i libri e i negozi): https://briceatembina-official.github.io/libreria.html · https://briceatembina-official.github.io/libreria-en.html · https://briceatembina-official.github.io/libreria-fr.html
+- Pellegrini a Roma: https://briceatembina-official.github.io/libro-pellegrini-a-roma.html · https://briceatembina-official.github.io/libro-pellegrini-a-roma-en.html · https://briceatembina-official.github.io/libro-pellegrini-a-roma-fr.html
+- L'Ambasciatore dimenticato (2 aprile 2027, preordine): https://briceatembina-official.github.io/libro-ambasciatore-dimenticato.html · https://briceatembina-official.github.io/libro-ambasciatore-dimenticato-en.html · https://briceatembina-official.github.io/libro-ambasciatore-dimenticato-fr.html
