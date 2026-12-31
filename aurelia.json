@@ -415,6 +415,39 @@
     "it": "Mettiti alla prova con il Quiz del pellegrino: 6 domande, un minuto! <a href='index.html#quiz'>Gioca →</a>",
     "en": "Try the Pilgrim's quiz: 6 questions, one minute! <a href='index.html#quiz'>Play →</a>"
    }
+  },
+  {
+   "k": [
+    "spina",
+    "spina di borgo",
+    "conciliazione",
+    "via della conciliazione",
+    "conciliation",
+    "before via della conciliazione",
+    "avant la via della conciliazione",
+    "borgo"
+   ],
+   "a": {
+    "it": "Prima di Via della Conciliazione c'era la Spina di Borgo, demolita dal 1936: <a href='spina-di-borgo-via-della-conciliazione.html'>leggi la storia →</a>",
+    "en": "Before Via della Conciliazione there was the Spina di Borgo, demolished from 1936: <a href='spina-di-borgo-via-della-conciliazione-en.html'>read the story →</a>",
+    "fr": "Avant la Via della Conciliazione, il y avait la Spina di Borgo, démolie à partir de 1936 : <a href='spina-di-borgo-via-della-conciliazione-fr.html'>lire l'histoire →</a>",
+    "es": "Antes de la Via della Conciliazione estaba la Spina di Borgo, demolida desde 1936: <a href='spina-di-borgo-via-della-conciliazione-es.html'>lee la historia →</a>"
+   }
+  },
+  {
+   "k": [
+    "audience tickets",
+    "papal audience",
+    "wednesday audience",
+    "audience du pape",
+    "billet audience",
+    "audience du mercredi"
+   ],
+   "a": {
+    "it": "Il biglietto per l'Udienza è sempre gratuito: <a href='udienza-papale.html'>ecco come chiederlo →</a>",
+    "en": "Papal Audience tickets are always free: <a href='udienza-papale-en.html'>here is how to request them →</a>",
+    "fr": "Les billets pour l'audience du Pape sont toujours gratuits : <a href='udienza-papale-fr.html'>voici comment les demander →</a>"
+   }
   }
  ]
 }
