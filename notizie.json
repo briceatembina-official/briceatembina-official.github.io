@@ -3,6 +3,17 @@
  "notizie": [
   {
    "testo": {
+    "it": "🕊️ Per la prima volta a Roma la Statua e la Spada di San Michele Arcangelo dal Gargano: dal 7 al 14 gennaio a Santa Maria della Consolazione (Foro Romano). Programma e orari →",
+    "en": "🕊️ For the first time in Rome: the Statue and Sword of Saint Michael the Archangel from Gargano, 7–14 January at Santa Maria della Consolazione (Roman Forum). Programme →",
+    "fr": "🕊️ Pour la première fois à Rome : la Statue et l'Épée de saint Michel Archange du Gargano, du 7 au 14 janvier à Santa Maria della Consolazione (Forum romain). Programme →",
+    "es": "🕊️ Por primera vez en Roma: la Estatua y la Espada de San Miguel Arcángel del Gargano, del 7 al 14 de enero en Santa Maria della Consolazione (Foro Romano). Programa →"
+   },
+   "link": "san-michele-arcangelo-gargano-roma.html",
+   "dal": "2027-01-02",
+   "al": "2027-01-14"
+  },
+  {
+   "testo": {
     "it": "🎄 Buon Natale da Brice e dal Gruppo di Preghiera!",
     "en": "🎄 Merry Christmas from Brice and the Prayer Group!",
     "fr": "🎄 Joyeux Noël de la part de Brice et du Groupe de prière !",
